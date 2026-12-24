@@ -188,6 +188,33 @@
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
 
+    /* BYOK API Key modal trigger pill */
+    .key-modal-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.25;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.25rem;
+      background-color: rgba(29, 120, 116, 0.1);
+      border: 1px solid rgba(29, 120, 116, 0.5);
+      color: #1D7874;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .key-modal-trigger:hover {
+      background-color: #1D7874;
+      border-color: #1D7874;
+      color: #FDFBF7;
+    }
+    .key-modal-trigger:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
     /* Focus rings */
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--teal);
@@ -305,7 +332,12 @@
 
             <div class="flex flex-wrap items-center gap-2 pt-5 border-t border-[#C89B6E]/45">
               <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[#F6F3EE] border border-[#C89B6E]/60 text-[#1F2933]">SQLite Schema v9</span>
-              <button type="button" class="key-modal-trigger" data-open-api-key-modal>Bring Your Own Key</button>
+              <button type="button" class="key-modal-trigger" data-open-api-key-modal>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                </svg>
+                <span>Bring Your Own Key · How to Get One</span>
+              </button>
               <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[#F6F3EE] border border-[#C89B6E]/60 text-[#1F2933]">Android &amp; iOS 15+</span>
             </div>
           </div>
@@ -674,6 +706,9 @@
               <p class="text-sm text-[#F6F3EE]/80 leading-relaxed">
                 Voice dictation &amp; TTS, offline regex fallback, SQLite WAL backups, and an append-only RFC-4180 CSV transaction history log inside <code class="font-mono text-[12px] text-[#C89B6E]">Documents/Stuffatory/</code>.
               </p>
+              <button type="button" data-open-api-key-modal class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#C89B6E] hover:text-[#FDFBF7] underline underline-offset-4 transition-colors">
+                How to get a Gemini API key →
+              </button>
             </div>
           </div>
         </div>
@@ -1076,6 +1111,10 @@
                 </div>
               </div>
             </div>
+
+            <div class="p-4 rounded-xl bg-[#D97706]/10 border border-[#D97706]/35 text-xs text-[#1F2933] leading-relaxed">
+              <strong>Tip for Google Sites owners:</strong> Replace this form block with an embedded Google Form via <em>Insert → Forms</em> when publishing on <code class="font-mono">sites.google.com</code>.
+            </div>
           </div>
         </div>
       </div>
@@ -1128,6 +1167,9 @@
           <section>
             <h2 class="font-display font-bold text-lg text-[#1F2933] mb-2">4. Optional AI Features — Bring Your Own Google Gemini API Key</h2>
             <p>If you choose to enable AI Butler features, you supply your own Google Gemini API key. Requests are sent directly over HTTPS from your device to Google's endpoint (<code class="font-mono text-xs">generativelanguage.googleapis.com</code>). The developer of Stuffatory never receives, proxies, logs, or stores your API key or prompts. Google's handling of API traffic is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#1D7874] underline">Google Privacy Policy</a>.</p>
+            <button type="button" data-open-api-key-modal class="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#1D7874] hover:text-[#155C59] underline underline-offset-4 transition-colors">
+              Step-by-step API key directions
+            </button>
           </section>
 
           <section>
@@ -1194,6 +1236,102 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-[#1F2933] text-[#F6F3EE] border border-[#C89B6E]/60 font-mono text-xs shadow-xl opacity-0 translate-y-4 pointer-events-none">
     Copied!
+  </div>
+
+  <!-- ACCESSIBLE GEMINI API KEY DIRECTIONS MODAL -->
+  <div id="api-key-modal" class="hidden fixed inset-0 z-[60] bg-[#1F2933]/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="api-key-modal-title">
+    <div id="api-key-modal-card" class="label-card corner-tag w-full max-w-2xl rounded-2xl bg-[#FDFBF7] border border-[#C89B6E] shadow-2xl max-h-[90vh] flex flex-col overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-[#C89B6E]/50 flex items-start justify-between gap-4 shrink-0">
+        <div>
+          <span class="font-mono text-[11px] font-semibold tracking-wider uppercase text-[#1D7874]">OPTIONAL · BYOK SETUP</span>
+          <h2 id="api-key-modal-title" class="font-display font-bold text-xl sm:text-2xl text-[#1F2933] mt-1">Get Your Google Gemini API Key</h2>
+        </div>
+        <button id="api-key-modal-close" type="button" class="p-2 rounded-lg border border-[#C89B6E]/60 bg-[#F6F3EE] hover:bg-[#1F2933] hover:text-[#FDFBF7] text-[#1F2933] transition-colors shrink-0" aria-label="Close API key directions">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="px-6 py-5 overflow-y-auto space-y-5 text-sm text-[#4A5560] leading-relaxed">
+        <p class="bg-[#F6F3EE] border border-[#C89B6E]/50 rounded-xl px-4 py-3 text-[#1F2933]">
+          Stuffatory works <strong>100% offline with zero key</strong>. Add your own key only if you want AI Butler research, pricing, ad copy, and chat features.
+        </p>
+
+        <ol class="space-y-4">
+          <li class="flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#1D7874] text-[#FDFBF7] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-[#1F2933]">Open Google AI Studio</h3>
+              <p class="mt-1">Go to <code class="font-mono text-xs text-[#1F2933]">https://aistudio.google.com</code> and sign in with your Google account.</p>
+              <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#1D7874]/40 bg-[#1D7874]/10 hover:bg-[#1D7874] text-[#1D7874] hover:text-[#FDFBF7] font-mono text-xs font-medium transition-colors">
+                Open aistudio.google.com ↗
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#1D7874] text-[#FDFBF7] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-[#1F2933]">Create &amp; Copy Your Key</h3>
+              <p class="mt-1">Navigate to the <strong>API keys</strong> section, generate a new key, and use its copy button to grab the full unmasked string rather than a truncated preview.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#1F2933] text-[#F6F3EE] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-[#1F2933]">Know Your Key Format</h3>
+              <p class="mt-1">New keys from Google AI Studio start with <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F6F3EE] border border-[#C89B6E]/50 text-[#1F2933]">AQ.</code> (replacing older <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-[#F6F3EE] border border-[#C89B6E]/50 text-[#1F2933]">AIzaSy...</code> keys). Stuffatory's API key dialog accepts both <code class="font-mono text-xs text-[#1F2933]">AQ...</code> and <code class="font-mono text-xs text-[#1F2933]">AIzaSy...</code>.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#1D7874] text-[#FDFBF7] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">4</span>
+            <div>
+              <h3 class="font-display font-bold text-base text-[#1F2933]">Paste It Inside Stuffatory</h3>
+              <p class="mt-1">Open <strong>Tab 3 (Butler &amp; Setup / Butler &amp; Utilities)</strong>, tap the <strong>Key icon</strong> in the top-right app bar (<em>Configure Gemini API Key</em>), paste your key, and tap <strong>Save Key</strong>.</p>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-3.5">
+            <span class="w-7 h-7 rounded-full bg-[#1F2933] text-[#F6F3EE] font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">5</span>
+            <div class="w-full">
+              <h3 class="font-display font-bold text-base text-[#1F2933]">Optional Local File Method</h3>
+              <p class="mt-1">You can also save the key directly as plain text in <code class="font-mono text-xs text-[#1F2933]">gemini_key.txt</code>:</p>
+              <div class="mt-2 space-y-2 bg-[#F6F3EE] border border-[#C89B6E]/55 rounded-xl p-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span><strong class="text-[#1F2933]">Android:</strong> <code class="font-mono text-[#1F2933]">Documents/Stuffatory/gemini_key.txt</code> (survives app updates and reinstalls)</span>
+                  <button type="button" onclick="copyText('Documents/Stuffatory/gemini_key.txt', 'File path copied!')" class="shrink-0 font-mono text-[10px] px-2.5 py-1 rounded bg-[#FDFBF7] border border-[#C89B6E] hover:bg-[#1D7874] hover:text-[#FDFBF7] hover:border-[#1D7874] text-[#1F2933] transition-colors">
+                    Copy Path
+                  </button>
+                </div>
+                <div class="pt-1.5 border-t border-[#C89B6E]/35">
+                  <strong class="text-[#1F2933]">iPhone (iOS 15+):</strong> App sandbox Documents folder via Files app (<strong>On My iPhone → Stuffatory</strong>)
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Amber Privacy Warning Callout -->
+        <div class="rounded-xl border border-[#D97706]/50 bg-[#D97706]/10 px-4 py-3.5 text-xs text-[#1F2933] leading-relaxed">
+          <strong>Keep your key private:</strong> Never share it in public chats, screenshots, or Git repositories. You can revoke or regenerate it anytime in Google AI Studio.
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-[#C89B6E]/50 bg-[#F6F3EE] flex flex-wrap items-center justify-end gap-3 shrink-0">
+        <button id="api-key-modal-close-footer" type="button" class="px-4 py-2 rounded-lg border border-[#1F2933]/25 bg-[#FDFBF7] hover:bg-[#1F2933] hover:text-[#FDFBF7] text-[#1F2933] text-sm font-medium transition-colors">
+          Close
+        </button>
+        <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-lg bg-[#1D7874] hover:bg-[#155C59] text-[#FDFBF7] text-sm font-medium transition-colors shadow-sm">
+          Open Google AI Studio ↗
+        </a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1548,6 +1686,49 @@
       const content = document.getElementById('privacy-policy-content').innerText;
       const header = 'Stuffatory Privacy Policy (com.jwilke.stuffatory)\nEffective Date: December 23, 2026\nDeveloper: Jeffrey A. Wilke\nContact: codemagi400@gmail.com\n\n';
       copyText(header + content, 'Privacy Policy copied!');
+    });
+
+    // ---------- Accessible Gemini API Key Directions Modal ----------
+    const apiKeyModal = document.getElementById('api-key-modal');
+    const apiKeyModalCloseBtn = document.getElementById('api-key-modal-close');
+    const apiKeyModalCloseFooterBtn = document.getElementById('api-key-modal-close-footer');
+    let lastFocusedEl = null;
+
+    function openApiKeyModal() {
+      if (!apiKeyModal) return;
+      lastFocusedEl = document.activeElement;
+      apiKeyModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (apiKeyModalCloseBtn) apiKeyModalCloseBtn.focus();
+    }
+
+    function closeApiKeyModal() {
+      if (!apiKeyModal || apiKeyModal.classList.contains('hidden')) return;
+      apiKeyModal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+      lastFocusedEl = null;
+    }
+
+    document.querySelectorAll('[data-open-api-key-modal]').forEach(btn => {
+      btn.addEventListener('click', openApiKeyModal);
+    });
+
+    if (apiKeyModalCloseBtn) apiKeyModalCloseBtn.addEventListener('click', closeApiKeyModal);
+    if (apiKeyModalCloseFooterBtn) apiKeyModalCloseFooterBtn.addEventListener('click', closeApiKeyModal);
+
+    if (apiKeyModal) {
+      apiKeyModal.addEventListener('click', (e) => {
+        if (e.target === apiKeyModal) closeApiKeyModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && apiKeyModal && !apiKeyModal.classList.contains('hidden')) {
+        closeApiKeyModal();
+      }
     });
   </script>
 </body>
