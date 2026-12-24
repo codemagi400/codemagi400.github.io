@@ -259,6 +259,36 @@
         <a href="#services" data-route="services" class="nav-link hover:text-[#1F2933]">Services</a>
         <a href="#early-access" data-route="early-access" class="nav-link hover:text-[#1F2933]">Early Access</a>
         <a href="#privacy" data-route="privacy" class="nav-link hover:text-[#1F2933]">Privacy Policy</a>
+
+        <!-- Manuals Dropdown Menu -->
+        <div class="relative" id="manuals-dropdown-wrapper">
+          <button
+            id="manuals-dropdown-btn"
+            type="button"
+            class="nav-link inline-flex items-center gap-1 hover:text-[#1F2933]"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="manuals-dropdown-menu"
+          >
+            Manuals
+            <svg id="manuals-chevron" class="w-3.5 h-3.5 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div
+            id="manuals-dropdown-menu"
+            role="menu"
+            aria-labelledby="manuals-dropdown-btn"
+            class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-[#FDFBF7] border border-[#C89B6E]/70 shadow-lg py-1.5 z-50"
+          >
+            <a href="user-manual-stuffatory.html" role="menuitem" class="block px-4 py-2.5 text-sm text-[#1F2933] hover:bg-[#F6F3EE] hover:text-[#1D7874] transition-colors">
+              User Manual
+            </a>
+            <a href="tech-manual-stuffatory.html" role="menuitem" class="block px-4 py-2.5 text-sm text-[#1F2933] hover:bg-[#F6F3EE] hover:text-[#1D7874] transition-colors">
+              Technical Manual
+            </a>
+          </div>
+        </div>
       </nav>
 
       <!-- Desktop CTA + Mobile Menu Button -->
@@ -284,6 +314,11 @@
       <a href="#services" data-route="services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Services</a>
       <a href="#early-access" data-route="early-access" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Early Access</a>
       <a href="#privacy" data-route="privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Privacy Policy</a>
+      <div class="pt-1 border-t border-[#C89B6E]/35">
+        <span class="block px-3 pt-2 pb-1 font-mono text-[10px] uppercase tracking-widest text-[#4A5560]">Manuals</span>
+        <a href="user-manual-stuffatory.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">User Manual</a>
+        <a href="tech-manual-stuffatory.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Technical Manual</a>
+      </div>
       <div class="pt-2">
         <a href="#early-access" data-route="early-access" class="block text-center w-full px-4 py-2.5 rounded-lg bg-[#1D7874] hover:bg-[#155C59] text-[#FDFBF7] text-sm font-medium">
           Join Early Access
@@ -1220,6 +1255,8 @@
           <a href="#services" data-route="services" class="hover:text-[#C89B6E]">Services</a>
           <a href="#early-access" data-route="early-access" class="hover:text-[#C89B6E]">Early Access</a>
           <a href="#privacy" data-route="privacy" class="hover:text-[#C89B6E]">Privacy Policy</a>
+          <a href="user-manual-stuffatory.html" class="hover:text-[#C89B6E]">User Manual</a>
+          <a href="tech-manual-stuffatory.html" class="hover:text-[#C89B6E]">Technical Manual</a>
         </nav>
       </div>
 
@@ -1338,6 +1375,41 @@
     // ---------- Client-Side Hash Routing ----------
     const validRoutes = ['home', 'features', 'services', 'early-access', 'privacy'];
 
+    // ---------- Desktop Manuals Dropdown ----------
+    const manualsDropdownWrapper = document.getElementById('manuals-dropdown-wrapper');
+    const manualsDropdownBtn = document.getElementById('manuals-dropdown-btn');
+    const manualsDropdownMenu = document.getElementById('manuals-dropdown-menu');
+    const manualsChevron = document.getElementById('manuals-chevron');
+
+    function closeManualsDropdown() {
+      if (!manualsDropdownMenu || !manualsDropdownBtn) return;
+      manualsDropdownMenu.classList.add('hidden');
+      manualsDropdownBtn.setAttribute('aria-expanded', 'false');
+      if (manualsChevron) manualsChevron.classList.remove('rotate-180');
+    }
+
+    if (manualsDropdownBtn && manualsDropdownMenu) {
+      manualsDropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = manualsDropdownMenu.classList.toggle('hidden');
+        manualsDropdownBtn.setAttribute('aria-expanded', String(!isHidden));
+        if (manualsChevron) manualsChevron.classList.toggle('rotate-180', !isHidden);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (manualsDropdownWrapper && !manualsDropdownWrapper.contains(e.target)) {
+          closeManualsDropdown();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !manualsDropdownMenu.classList.contains('hidden')) {
+          closeManualsDropdown();
+          manualsDropdownBtn.focus();
+        }
+      });
+    }
+
     function navigateTo(route, scrollTop = true) {
       const target = validRoutes.includes(route) ? route : 'home';
       document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
@@ -1354,6 +1426,9 @@
       document.getElementById('menu-icon-open').classList.remove('hidden');
       document.getElementById('menu-icon-close').classList.add('hidden');
       document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+
+      // Close desktop Manuals dropdown
+      closeManualsDropdown();
 
       if (window.location.hash !== '#' + target) {
         history.pushState(null, '', '#' + target);
