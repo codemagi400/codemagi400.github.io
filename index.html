@@ -259,8 +259,6 @@
         <a href="#services" data-route="services" class="nav-link hover:text-[#1F2933]">Services</a>
         <a href="#early-access" data-route="early-access" class="nav-link hover:text-[#1F2933]">Early Access</a>
         <a href="#privacy" data-route="privacy" class="nav-link hover:text-[#1F2933]">Privacy Policy</a>
-        <a href="user-manual.html" class="nav-link hover:text-[#1F2933]">User Manual</a>
-        <a href="tech-manual.html" class="nav-link hover:text-[#1F2933]">Tech Manual</a>
       </nav>
 
       <!-- Desktop CTA + Mobile Menu Button -->
@@ -286,8 +284,6 @@
       <a href="#services" data-route="services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Services</a>
       <a href="#early-access" data-route="early-access" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Early Access</a>
       <a href="#privacy" data-route="privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Privacy Policy</a>
-      <a href="user-manual.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">User Manual</a>
-      <a href="tech-manual.html" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Tech Manual</a>
       <div class="pt-2">
         <a href="#early-access" data-route="early-access" class="block text-center w-full px-4 py-2.5 rounded-lg bg-[#1D7874] hover:bg-[#155C59] text-[#FDFBF7] text-sm font-medium">
           Join Early Access
@@ -1224,8 +1220,6 @@
           <a href="#services" data-route="services" class="hover:text-[#C89B6E]">Services</a>
           <a href="#early-access" data-route="early-access" class="hover:text-[#C89B6E]">Early Access</a>
           <a href="#privacy" data-route="privacy" class="hover:text-[#C89B6E]">Privacy Policy</a>
-          <a href="user-manual.html" class="hover:text-[#C89B6E]">User Manual</a>
-          <a href="tech-manual.html" class="hover:text-[#C89B6E]">Tech Manual</a>
         </nav>
       </div>
 
@@ -1673,8 +1667,7 @@
         `Platform: ${platform}`,
         `Use Case: ${usecase}`,
         notes ? `Notes: ${notes}` : null,
-      ].filter(Boolean).join('
-');
+      ].filter(Boolean).join('\n');
 
       document.getElementById('ea-summary').textContent = latestRequestText;
       const subject = encodeURIComponent(`Stuffatory Early Access — ${name}`);
@@ -1691,12 +1684,7 @@
     // ---------- Privacy Policy Copy Plain Text ----------
     document.getElementById('copy-privacy-btn').addEventListener('click', () => {
       const content = document.getElementById('privacy-policy-content').innerText;
-      const header = 'Stuffatory Privacy Policy (com.jwilke.stuffatory)
-Effective Date: December 23, 2026
-Developer: Jeffrey A. Wilke
-Contact: codemagi400@gmail.com
-
-';
+      const header = 'Stuffatory Privacy Policy (com.jwilke.stuffatory)\nEffective Date: December 23, 2026\nDeveloper: Jeffrey A. Wilke\nContact: codemagi400@gmail.com\n\n';
       copyText(header + content, 'Privacy Policy copied!');
     });
 
