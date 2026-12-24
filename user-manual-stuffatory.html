@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stuffatory — User Manual (Public Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --label-paper: #F6F3EE;
+  --surface: #FFFFFF;
+  --surface-muted: #EFEAE1;
+  --workshop-slate: #1F2933;
+  --slate-light: #3E4C59;
+  --slate-muted: #616E7C;
+  --packing-kraft: #C89B6E;
+  --kraft-soft: #F7EFE5;
+  --signal-teal: #1D7874;
+  --teal-dark: #145956;
+  --teal-soft: #E6F3F2;
+  --tape-amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --border: #E2DCD3;
+  --border-strong: #CFC7BA;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.05);
+  --shadow-md: 0 6px 20px rgba(31, 41, 51, 0.08);
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--label-paper);
+  color: var(--workshop-slate);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Top Navbar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(31, 41, 51, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--packing-kraft);
+  color: #FFFFFF;
+}
+
+.site-nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--signal-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(200, 155, 110, 0.22);
+  color: #F3DEC5;
+  border: 1px solid rgba(200, 155, 110, 0.45);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #E4E7EB;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.nav-link.active {
+  background: var(--signal-teal);
+  color: #FFFFFF;
+}
+
+.btn-print {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: #F3DEC5;
+  border: 1px solid var(--packing-kraft);
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-print:hover {
+  background: var(--packing-kraft);
+  color: var(--workshop-slate);
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1F2933 0%, #243642 60%, #1D4B4A 100%);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200, 155, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 155, 110, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(217, 119, 6, 0.18);
+  color: #FCD34D;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #CBD2D9;
+  max-width: 780px;
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+
+.hero-notice {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #E4E7EB;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--packing-kraft);
+  padding: 0.55rem 0.9rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  max-width: 820px;
+}
+
+/* Main Shell */
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 78px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1rem;
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - 102px);
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-muted);
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.toc-list a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--slate-light);
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+  transition: all 0.12s ease;
+}
+
+.toc-list a:hover {
+  background: var(--label-paper);
+  color: var(--signal-teal);
+  border-left-color: var(--signal-teal);
+}
+
+.palette-card {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.swatches {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Main Content Area */
+.doc-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-section-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--workshop-slate);
+  margin: 2.5rem 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--packing-kraft);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  scroll-margin-top: 84px;
+}
+
+.doc-section-title:first-child {
+  margin-top: 0;
+}
+
+.doc-main h1 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--workshop-slate);
+  margin: 1.9rem 0 0.65rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--signal-teal);
+  line-height: 1.25;
+  scroll-margin-top: 84px;
+}
+
+.doc-main h2 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--signal-teal);
+  margin: 1.4rem 0 0.45rem;
+  line-height: 1.3;
+  scroll-margin-top: 84px;
+}
+
+.doc-main h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--slate-light);
+  margin: 1.1rem 0 0.35rem;
+}
+
+.doc-main p {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  color: var(--workshop-slate);
+}
+
+.doc-main p:empty {
+  display: none;
+}
+
+.doc-main ul, .doc-main ol {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.45rem;
+}
+
+.doc-main li {
+  margin-bottom: 0.4rem;
+  font-size: 0.94rem;
+  color: var(--workshop-slate);
+  line-height: 1.55;
+}
+
+.doc-main li strong, .doc-main p strong {
+  color: #102A43;
+}
+
+.doc-main a {
+  color: var(--signal-teal);
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 120, 116, 0.35);
+  text-underline-offset: 2px;
+}
+
+.doc-main a:hover {
+  color: var(--teal-dark);
+  text-decoration-color: var(--teal-dark);
+}
+
+.mono-inline {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-muted);
+  color: #134E4A;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  word-break: break-word;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.doc-main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0;
+  background: var(--surface);
+}
+
+.doc-main thead th,
+.doc-main thead td {
+  background: var(--workshop-slate);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 2px solid var(--packing-kraft);
+  vertical-align: bottom;
+}
+
+.doc-main thead td p,
+.doc-main thead th p {
+  color: #FFFFFF;
+  margin: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.doc-main tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--workshop-slate);
+}
+
+.doc-main tbody td p {
+  margin: 0;
+  font-size: 0.87rem;
+}
+
+.doc-main tbody tr:nth-child(even) td {
+  background: #FAF8F4;
+}
+
+.doc-main tbody tr:hover td {
+  background: var(--teal-soft);
+}
+
+.doc-main tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--workshop-slate);
+  color: #CBD2D9;
+  border-top: 3px solid var(--packing-kraft);
+  padding: 1.75rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.site-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: #F3DEC5;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+  .doc-main {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Print */
+@media print {
+  .site-nav, .sidebar, .btn-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .hero {
+    background: #1F2933 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .layout {
+    display: block;
+    padding: 0;
+  }
+  .doc-main {
+    border: none;
+    box-shadow: none;
+    padding: 1rem 0;
+  }
+  .table-wrap {
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </div>
+        <span class="brand-text">Stuffatory</span>
+        <span class="brand-badge">Public Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Documentation navigation">
+        <a class="nav-link active" href="user-manual-stuffatory.html">User Manual</a>
+        <a class="nav-link " href="tech-manual-stuffatory.html">Technical Manual</a>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">End-User Operations Manual</div>
+      <h1>Stuffatory — User Manual (Public Edition)</h1>
+      <p class="hero-subtitle">Complete End-User Guide, Daily Inventory Workflows, AI Butler Operations &amp; Data Safety Handbook</p>
+      <div class="hero-notice">Public Edition Notice: This documentation uses strictly fictitious sample names, contacts, phone numbers, email addresses, facilities, coordinates, and inventory records for public demonstration.</div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Page sections">
+      <div class="sidebar-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#document-control-publication-metadata">Document Control &amp; Publication Metadata</a></li>
+<li><a href="#table-of-contents">Table of Contents</a></li>
+<li><a href="#chapter-1-welcome-to-stuffatory-core-concepts">Chapter 1: Welcome to Stuffatory &amp; Core Concepts</a></li>
+<li><a href="#chapter-2-getting-started-permissions-first-time-setup">Chapter 2: Getting Started, Permissions &amp; First-Time Setup</a></li>
+<li><a href="#chapter-3-tab-1-capturing-cataloging-items-capture">Chapter 3: Tab 1 — Capturing &amp; Cataloging Items (Capture)</a></li>
+<li><a href="#chapter-4-tab-2-searching-inspecting-managing-stock-lookup">Chapter 4: Tab 2 — Searching, Inspecting &amp; Managing Stock (Lookup)</a></li>
+<li><a href="#chapter-5-loans-borrowed-items-reminder-messaging">Chapter 5: Loans, Borrowed Items &amp; Reminder Messaging</a></li>
+<li><a href="#chapter-6-tab-3-ai-butler-utilities">Chapter 6: Tab 3 — AI Butler &amp; Utilities</a></li>
+<li><a href="#chapter-7-organizing-locations-multi-location-stock-attachme">Chapter 7: Organizing Locations, Multi-Location Stock &amp; Attachments</a></li>
+<li><a href="#chapter-8-backups-restore-disaster-recovery-for-everyday-use">Chapter 8: Backups, Restore &amp; Disaster Recovery (For Everyday Users)</a></li>
+<li><a href="#chapter-9-known-limitations-usability-notes-troubleshooting">Chapter 9: Known Limitations, Usability Notes &amp; Troubleshooting</a></li>
+<li><a href="#chapter-10-quick-reference-card-glossary">Chapter 10: Quick Reference Card &amp; Glossary</a></li>
+      </ul>
+      <div class="palette-card">
+        <div class="sidebar-title" style="border:none;margin-bottom:0.25rem;padding-bottom:0;">Brand Palette</div>
+        <div class="swatches" title="Stuffatory Design Tokens">
+          <div class="swatch" style="background:#F6F3EE" title="Label Paper #F6F3EE"></div>
+          <div class="swatch" style="background:#1F2933" title="Workshop Slate #1F2933"></div>
+          <div class="swatch" style="background:#C89B6E" title="Packing Kraft #C89B6E"></div>
+          <div class="swatch" style="background:#1D7874" title="Signal Teal #1D7874"></div>
+          <div class="swatch" style="background:#D97706" title="Tape Amber #D97706"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="doc-main"><h2 class="doc-section-title" id="document-control-publication-metadata">Document Control &amp; Publication Metadata</h2><div class="table-wrap"><table><thead><tr><td><p><strong>Metadata Field</strong></p></td><td><p><strong>Publication Specification Detail</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Publication Title</strong></p></td><td><p><span>Stuffatory — User Manual (Public Edition — Sole End-User Publication)</span></p></td></tr><tr><td><p><strong>Application Name</strong></p></td><td><p><span>Stuffatory</span></p></td></tr><tr><td><p><strong>Current Version</strong></p></td><td><p><span>1.0.0+1 (Bundle ID: com.example.stuffatory)</span></p></td></tr><tr><td><p><strong>Author / Product Owner</strong></p></td><td><p><span>Alex M. Carter (Sample Public Credit)</span></p></td></tr><tr><td><p><strong>Edition Date</strong></p></td><td><p><span>December 21, 2026 (Public Edition aligned with Schema v9, Dual-Layer History Logging &amp; Usability Notes)</span></p></td></tr><tr><td><p><strong>Supported Platforms</strong></p></td><td><p><span>Android (installed via standalone APK) &amp; iOS 15.0+ (cloud-verified; TestFlight release planned)</span></p></td></tr><tr><td><p><strong>Companion Publication</strong></p></td><td><p><span><a href="https://www.google.com/url?q=https://docs.google.com/document/d/1r5GO2KcsER133lVWR5PzgjwBts_DCt6VtsOrokH1Jh4/edit&amp;sa=D&amp;source=editors&amp;ust=1798090643797609&amp;usg=AOvVaw2lnSXlrIBkvbHUzY-sI7--">Stuffatory — Technical Manual (Public Edition)</a></span><span> (engineering architecture, schema, developer pipelines)</span></p></td></tr><tr><td><p><strong>Brand Visual System</strong></p></td><td><p><span>Label Paper (#F6F3EE), Workshop Slate (#1F2933), Packing Kraft (#C89B6E), Signal Teal (#1D7874), Tape Amber (#D97706); Space Grotesk (Display), Inter (Body), IBM Plex Mono (Monospace)</span></p></td></tr></table></div><h2 class="doc-section-title" id="table-of-contents">Table of Contents</h2><ul><li><span>Chapter 1: Welcome to Stuffatory &amp; Core Concepts</span></li><li><span>Chapter 2: Getting Started, Permissions &amp; First-Time Setup</span></li><li><span>Chapter 3: Tab 1 — Capturing &amp; Cataloging Items (Capture)</span></li><li><span>Chapter 4: Tab 2 — Searching, Inspecting &amp; Managing Stock (Lookup)</span></li><li><span>Chapter 5: Loans, Borrowed Items &amp; Reminder Messaging</span></li><li><span>Chapter 6: Tab 3 — AI Butler &amp; Utilities</span></li><li><span>Chapter 7: Organizing Locations, Multi-Location Stock &amp; Attachments</span></li><li><span>Chapter 8: Backups, Restore &amp; Disaster Recovery (For Everyday Users)</span></li><li><span>Chapter 9: Known Limitations, Usability Notes &amp; Troubleshooting</span></li><li><span>Chapter 10: Quick Reference Card &amp; Glossary</span></li></ul><h2 class="doc-section-title" id="chapter-1-welcome-to-stuffatory-core-concepts">Chapter 1: Welcome to Stuffatory &amp; Core Concepts</h2><h1 id="h.85fdnm2y2yog"><strong>1.1 What Stuffatory Is</strong></h1><p><span>Stuffatory is an offline, privacy-first mobile inventory management environment combined with an autonomous personal assistant known as </span><strong>Your Stuffatory Butler</strong><span>. Stuffatory operates on an independent architecture: all inventory data, contact sheets, document scans, and item photographs reside on your device.</span></p><p><span>The AI Butler interfaces directly with Google's Gemini models using an API key provided by you. There are no Stuffatory subscription fees, no intermediate cloud accounts to manage, and no remote corporate servers holding your personal or business records. When you operate offline, all cataloging, searching, inventory valuation, stock updates, contact referencing, and quick-selling functions operate smoothly on device.</span></p><h1 id="h.mgog3uithvuj"><strong>1.2 Core Concepts</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Core Concept</strong></p></td><td><p><strong>Operational Definition &amp; Usage</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Inventory Item</strong></p></td><td><p><span>The central catalog record containing a primary photograph, short title (up to 255 characters), detailed description, financial value or asking price, inventory status, schema category, location allocation, optional 6-decimal GPS coordinates, loan tracking fields, and marketplace ad copy.</span></p></td></tr><tr><td><p><strong>Hierarchical Location</strong></p></td><td><p><span>A structured, nested physical storage tree (e.g., Facility &gt; Room &gt; Aisle &gt; Shelf) allowing you to organize items systematically and drill down during searches.</span></p></td></tr><tr><td><p><strong>Multi-Location Stock Split</strong></p></td><td><p><span>An inventory management capability that distributes units of a single item across different storage bins or facilities. The system automatically maintains unit counts per node and calculates the total inventory count.</span></p></td></tr><tr><td><p><strong>Product Category / Schema</strong></p></td><td><p><span>Specialized data templates (GENERAL, CLOTHING, VEHICLE, and custom definitions like TOOL) that provide custom fields such as clothing sizes, tool voltage, or vehicle specifications.</span></p></td></tr><tr><td><p><strong>Status Values</strong></p></td><td><p><span>Operational lifecycle flags: KEEP (personal inventory), FOR_SALE (available for liquidation or commerce), SOLD (liquidated/transacted), and ON_LOAN (temporarily in another party's care).</span></p></td></tr><tr><td><p><strong>Loan Direction</strong></p></td><td><p><span>Identifies possession: OUT indicates your item is loaned to an outside contact; IN indicates an item belonging to someone else is currently in your custody.</span></p></td></tr><tr><td><p><strong>Business Contact &amp; Starred Flag</strong></p></td><td><p><span>An integrated contacts directory storing names, addresses, direct communication links, tax exemption details, and ID cards. Starred contacts are prioritized for bulk announcements.</span></p></td></tr><tr><td><p><strong>GPS Pin</strong></p></td><td><p><span>Precise latitude and longitude coordinates formatted to six decimal places, featuring one-tap Google Maps integration and inheritance from parent facilities.</span></p></td></tr><tr><td><p><strong>Dual Safety Persistence</strong></p></td><td><p><span>A two-layer local data architecture: real-time updates are written to a local database while simultaneously recorded to an independent, append-only plain-text Transaction History Log.</span></p></td></tr></table></div><h1 id="h.jqh4hldclkgv"><strong>1.3 The Persistent 3-Tab Workspace</strong></h1><p><span>Stuffatory maintains a state-preserving workspace divided across three dedicated tabs:</span></p><ul><li><strong>Tab 1: Capture:</strong><span> Item intake, camera workflows, metadata entry, and AI-assisted item detail generation.</span></li><li><strong>Tab 2: Lookup:</strong><span> Inventory search, filtering, item inspector sheets, quick-sell execution, and contacts management.</span></li><li><strong>Tab 3: Butler &amp; Utilities:</strong><span> Conversational AI assistance, voice dictation, category editors, location tree management, and database backup tools.</span></li></ul><p><span>Switching between tabs does not reset uncommitted form data, active search filters, scroll positions, or chat transcripts. You can begin cataloging an item on Tab 1, switch to Tab 2 to verify existing stock, and return to Tab 1 with your draft intact.</span></p><h2 class="doc-section-title" id="chapter-2-getting-started-permissions-first-time-setup">Chapter 2: Getting Started, Permissions &amp; First-Time Setup</h2><h1 id="h.3orzebeyyun0"><strong>2.1 Platform Status &amp; Installation Overview</strong></h1><p><span>Stuffatory supports both major mobile platforms through clean, local-first deployment:</span></p><ul><li><strong>Android:</strong><span> Available as a standalone .apk installation file. You can install it directly by downloading the file and opening it via your device's file manager or web browser. Enable the system setting to allow installation from your trusted download source if prompted.</span></li><li><strong>iOS:</strong><span> Stuffatory is engineered and verified for iOS 15.0 or later. Public distribution is prepared for Apple TestFlight following Apple Developer Program enrollment.</span></li></ul><h1 id="h.r4j4gjgn97r4"><strong>2.2 Device Permissions</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Permission Name</strong></p></td><td><p><strong>Device System Purpose</strong></p></td><td><p><strong>Practical Use in Stuffatory</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Storage / All-Files Access</strong></p></td><td><p><span>File system read and write access.</span></p></td><td><p><span>Saves your inventory database, photographs, contact ID scans, backups, and plain-text history logs in device document folders.</span></p></td></tr><tr><td><p><strong>Camera</strong></p></td><td><p><span>Optical capture hardware access.</span></p></td><td><p><span>Captures item photos, condition documentation, and contact identification scans directly within the app.</span></p></td></tr><tr><td><p><strong>Photos / Gallery</strong></p></td><td><p><span>Read access to media libraries.</span></p></td><td><p><span>Imports pre-existing photographs into catalog entries, compressing images at an optimal 85% quality ratio.</span></p></td></tr><tr><td><p><strong>Microphone</strong></p></td><td><p><span>Audio input hardware access.</span></p></td><td><p><span>Enables real-time voice dictation with the AI Butler without requiring keyboard input.</span></p></td></tr><tr><td><p><strong>Location / GPS</strong></p></td><td><p><span>Global positioning system access.</span></p></td><td><p><span>Drops precise 6-decimal coordinates onto item profiles and storage facilities (features a 10-second timeout with fallback).</span></p></td></tr></table></div><h1 id="h.vjt22qbjupqr"><strong>2.3 Configuring Your Gemini API Key</strong></h1><p><span>To enable the AI Butler, add your personal Google Gemini API key:</span></p><ol start="1"><li><span>Obtain an API key from Google AI Studio.</span></li><li><span>Open a plain-text editor and paste your API key string with no extra spaces or line returns.</span></li><li><span>Save this file with the exact name gemini_key.txt.</span></li><li><span>Place the file into the primary Stuffatory documents directory:</span></li></ol><ul><li><strong>Android:</strong><span> /storage/emulated/0/Documents/Stuffatory/gemini_key.txt</span></li><li><strong>iOS:</strong><span> Inside the sandboxed Stuffatory/ documents directory via the Files app.</span></li></ul><ol start="5"><li><span>Launch or restart Stuffatory. Tab 3 will automatically detect the key.</span></li></ol><p><strong>Security Note:</strong><span> Never share your gemini_key.txt file or include it in public folders. If no API key is present, all core offline features—including cataloging, multi-location tracking, searches, quick-sell, and backups—remain fully functional.</span></p><h1 id="h.cjlhhdsj17w1"><strong>2.4 Personalizing Your Owner Profile &amp; Butler Greeting</strong></h1><p><span>Configure your identity and communication preferences in Tab 3 under </span><strong>Settings &amp; Owner Profile</strong><span>:</span></p><ul><li><strong>Owner Return Phone Number:</strong><span> Enter your primary callback phone number (e.g., 555-0100). This number is automatically included in outbound SMS reminders sent to borrowers.</span></li><li><strong>Butler Salutation Toggles:</strong><span> Customize how the Butler addresses you by toggling individual name elements:</span></li></ul><ul><li><strong>Prefix Toggle:</strong><span> (e.g., "Ms.", "Mr.", "Dr.", "Capt.")</span></li><li><strong>Name Toggle:</strong><span> (e.g., "Carter", "Jordan")</span></li><li><strong>Suffix Toggle:</strong><span> (e.g., "Jr.", "III", "Esq.")</span></li><li><em>Example Configuration:</em><span> With Prefix "Ms.", Name "Carter", and Suffix "Jr." all enabled, the Butler greets you with: </span><em>"Good afternoon, Ms. Carter Jr."</em><span> Disabling all three options defaults to a polite, neutral greeting.</span></li></ul><h1 id="h.945vcijkyoxc"><strong>2.5 Where Stuffatory Keeps Your Data</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Data Component</strong></p></td><td><p><strong>Android Storage Location</strong></p></td><td><p><strong>iOS Storage Location</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Primary Database</strong></p></td><td><p><span>.../Documents/Stuffatory/stuffatory_master.db</span></p></td><td><p><span>Sandboxed App Documents/Stuffatory/stuffatory_master.db</span></p></td></tr><tr><td><p><strong>Photos &amp; ID Scans</strong></p></td><td><p><span>.../Documents/Stuffatory/attachments/</span></p></td><td><p><span>Sandboxed App Documents/Stuffatory/attachments/</span></p></td></tr><tr><td><p><strong>Manual &amp; Auto Backups</strong></p></td><td><p><span>.../Documents/Stuffatory/backups/</span></p></td><td><p><span>Sandboxed App Documents/Stuffatory/backups/</span></p></td></tr><tr><td><p><strong>Transaction History Log</strong></p></td><td><p><span>/sdcard/projects/stuffatory/history/stuffatory_transaction_history.txt</span></p></td><td><p><span>Sandboxed App Documents/Stuffatory/history/stuffatory_transaction_history.txt</span></p></td></tr><tr><td><p><strong>Gemini API Key</strong></p></td><td><p><span>.../Documents/Stuffatory/gemini_key.txt</span></p></td><td><p><span>Sandboxed App Documents/Stuffatory/gemini_key.txt</span></p></td></tr></table></div><h2 class="doc-section-title" id="chapter-3-tab-1-capturing-cataloging-items-capture">Chapter 3: Tab 1 — Capturing &amp; Cataloging Items (Capture)</h2><h1 id="h.g8c105pe3vu3"><strong>3.1 Adding a New Item</strong></h1><p><span>Follow these steps to catalog an item:</span></p><ol start="1"><li><span>Open </span><strong>Tab 1 (Capture)</strong><span>.</span></li><li><span>Tap the </span><strong>Camera</strong><span> icon to snap an original photograph, or tap the </span><strong>Gallery</strong><span> icon to select an existing photo. The image will be compressed at 85% quality to save storage space.</span></li><li><span>In the </span><strong>Short Description</strong><span> field, enter a concise title (maximum 255 characters). This title serves as the primary search label and quick-sell lookup key.</span></li><li><span>In the </span><strong>Long Description</strong><span> field, enter descriptive details, such as physical condition, included accessories, cosmetic notes, serial numbers, or operational history.</span></li><li><span>Tap the </span><strong>Category / Schema</strong><span> selector to choose a profile: GENERAL, CLOTHING, VEHICLE, or a custom schema like TOOL.</span></li><li><span>Complete any dynamic fields that appear for your selected category (e.g., brand, garment size, engine type, or operating voltage).</span></li></ol><h1 id="h.5fasjcsoz4vy"><strong>3.2 Setting Status, Price &amp; Ad Copy</strong></h1><ol start="1"><li><span>Select the operational lifecycle state from the </span><strong>Status</strong><span> menu:</span></li></ol><ul><li><span>KEEP: Property retained for active, personal, or shop use.</span></li><li><span>FOR_SALE: Inventory designated for commercial listing or private sale.</span></li><li><span>SOLD: Depleted inventory retained for historical recordkeeping.</span></li><li><span>ON_LOAN: Property currently borrowed or lent out.</span></li></ul><ol start="2"><li><span>Enter the financial valuation in the </span><strong>Price</strong><span> field. Depending on status, this represents estimated asset value, target asking price, or actual realized sale revenue.</span></li><li><span>In the </span><strong>Ad Copy</strong><span> field, paste or draft marketplace promotional text for platforms such as Craigslist, eBay, or Facebook Marketplace.</span></li></ol><h1 id="h.mx49btjpg9i3"><strong>3.3 Selecting Storage Locations &amp; Multi-Location Splits</strong></h1><p><span>Stuffatory uses a hierarchical Location Picker Card to record where items are stored:</span></p><ol start="1"><li><span>Select the primary facility or warehouse from the root dropdown.</span></li><li><span>Review the location path (e.g., Retail Annex &gt; Aisle 1 &gt; Shelf 1A).</span></li><li><span>Tap on the location path pills to drill deeper into the storage hierarchy.</span></li><li><span>If you need a new bin, shelf, or partition, tap </span><strong>+ Sub-Location</strong><span> to create that child container immediately without exiting your workflow.</span></li><li><span>To split items across multiple locations, tap </span><strong>Add Location Allocation</strong><span>, pick the additional location, and specify the count stored at each node. Stuffatory automatically calculates the total quantity across all locations.</span></li></ol><h1 id="h.g5noc32dt6ah"><strong>3.4 Capturing or Inheriting GPS Pins</strong></h1><ol start="1"><li><span>Tap </span><strong>Capture GPS</strong><span> to record your current coordinates via your device's location sensor. The system queries the hardware with a 10-second timeout, falling back to the last-known position if satellite acquisition is slow.</span></li><li><span>The latitude and longitude coordinates are saved to six decimal places (e.g., 40.000000,-75.000000).</span></li><li><span>If an item lacks a unique GPS pin, it automatically inherits the coordinates of its parent storage facility.</span></li><li><span>Tap </span><strong>Open in Maps</strong><span> to verify coordinates directly in Google Maps.</span></li></ol><h1 id="h.5wdbf425h8e"><strong>3.5 Logging Loans from Capture</strong></h1><p><span>To catalog an item currently on loan:</span></p><ol start="1"><li><span>Set the item status to ON_LOAN.</span></li><li><span>Toggle the </span><strong>Loan Direction</strong><span>:</span></li></ol><ul><li><span>Select OUT if you are lending your property to someone else.</span></li><li><span>Select IN if you are borrowing someone else's property.</span></li></ul><ol start="3"><li><span>Tap </span><strong>Link Contact</strong><span> and select a party from your directory (e.g., Elena Rivera — Rivera Supply Co., or Marcus Vance — Vance Equipment Rental).</span></li><li><span>Verify or adjust the borrower or lender's phone number (e.g., 555-0142).</span></li><li><span>Enter the </span><strong>Loan Date</strong><span> (YYYY-MM-DD) and agreed </span><strong>Return Date</strong><span> (YYYY-MM-DD).</span></li><li><span>Tap </span><strong>Save Item</strong><span>.</span></li></ol><p><strong>Important Workflow Rule:</strong><span> Always select a linked Business Contact when saving an ON_LOAN record. Leaving the borrower or lender unlinked prevents automated reminder workflows.</span></p><h1 id="h.179oedy2vg04"><strong>3.6 Using "Run Butler Details" (Cross-Tab AI Enrichment)</strong></h1><p><span>When you have an item with incomplete details, let the AI Butler research it:</span></p><ol start="1"><li><span>Capture or select a primary photo in Tab 1 and enter an initial title (e.g., "ApexPro 10-Inch Miter Saw").</span></li><li><span>Check the relevant research flags below the form:</span></li></ol><ul><li><strong>Research Product Details:</strong><span> Gathers full technical specifications.</span></li><li><strong>Estimate Retail Price:</strong><span> Looks up current market values.</span></li><li><strong>Draft Ad Copy:</strong><span> Generates ready-to-use marketplace listings.</span></li></ul><ol start="3"><li><span>Tap </span><strong>Run Butler Details</strong><span>.</span></li><li><span>The app transitions to Tab 3, where the Butler analyzes the image and title.</span></li><li><span>Once research is complete, review the generated details, price estimate, and ad copy, then confirm to apply them to your Tab 1 record.</span></li></ol><h1 id="h.313z1umn8nql"><strong>3.7 Editing an Existing Item Safely</strong></h1><p><span>To edit an item from your catalog:</span></p><ol start="1"><li><span>Locate the item in </span><strong>Tab 2 (Lookup)</strong><span> and tap </span><strong>Edit</strong><span> to load it into </span><strong>Tab 1</strong><span>.</span></li><li><span>Modify the title, descriptions, pricing, status, or location quantities as needed.</span></li><li><span>Check the GPS Pin field before saving to confirm the coordinates are intact.</span></li><li><span>Tap </span><strong>Save Changes</strong><span> to commit your updates to both the database and the transaction history log.</span></li></ol><h2 class="doc-section-title" id="chapter-4-tab-2-searching-inspecting-managing-stock-lookup">Chapter 4: Tab 2 — Searching, Inspecting &amp; Managing Stock (Lookup)</h2><h1 id="h.eym326v3oboe"><strong>4.1 Searching &amp; Browsing Inventory</strong></h1><p><span>Tab 2 provides real-time search across your catalog:</span></p><ul><li><strong>Text Search:</strong><span> Filter instantly by matching terms across short titles, descriptions, categories, or ad copy.</span></li><li><strong>Filter Chips:</strong><span> Narrow results by Category (GENERAL, CLOTHING, VEHICLE, TOOL), Status (KEEP, FOR_SALE, SOLD, ON_LOAN), or physical location.</span></li><li><span>Search results update instantly with each character typed.</span></li></ul><h1 id="h.yed2c3r5w49t"><strong>4.2 Inspecting an Item (Item Inspector Sheet)</strong></h1><p><span>Tapping any search result opens the Item Inspector Sheet, displaying the item's complete profile:</span></p><ul><li><span>Full-resolution photograph and complete item title.</span></li><li><span>Total inventory count and multi-location distribution breakdown.</span></li><li><span>Pricing information and marketplace ad copy.</span></li><li><span>Linked business contact and return dates for loaned items.</span></li><li><span>Recorded GPS coordinates with an </span><strong>Open in Maps</strong><span> action button.</span></li><li><span>Action buttons:</span></li></ul><ul><li><strong>Edit:</strong><span> Sends the item to Tab 1 for full modifications.</span></li><li><strong>Send to Butler:</strong><span> Pins the item to Tab 3 for AI-assisted queries.</span></li><li><strong>Delete:</strong><span> Removes the record after a safety confirmation.</span></li><li><strong>Undo:</strong><span> Reverses recent edits directly from the inspector interface.</span></li></ul><h1 id="h.pl10nxhbztml"><strong>4.3 Adjusting Multi-Location Stock (+ / −)</strong></h1><p><span>You can adjust inventory counts directly from the Item Inspector Sheet:</span></p><ol start="1"><li><span>Open the Item Inspector Sheet for the item.</span></li><li><span>Locate the specific storage facility or shelf allocation.</span></li><li><span>Tap + to increment the stock count by one, or − to decrement it. Stock counts cannot drop below zero.</span></li><li><span>Total Quantity automatically recalculates as you make adjustments.</span></li></ol><p><span>Sample Inventory Allocation Example:</span></p><ul><li><span>Oakridge Depot: 40 units</span></li><li><span>Retail Annex &gt; Aisle 1 &gt; Shelf 1A: 12 units</span></li><li><span>Supply Room &gt; Aisle 3 &gt; Shelf 3B: 8 units</span></li><li><strong>Total Synchronized Inventory: 60 units</strong></li></ul><h1 id="h.ccc98h9943mj"><strong>4.4 Offline Quick-Sell &amp; Safety Guards</strong></h1><p><span>Quick-Sell lets you mark items as sold and record final sale prices with one tap while offline. To prevent data entry errors, Stuffatory includes three built-in safety guards:</span></p><div class="table-wrap"><table><thead><tr><td><p><strong>Safety Guard</strong></p></td><td><p><strong>Trigger Condition</strong></p></td><td><p><strong>Protection Behavior</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Already Sold Guard</strong></p></td><td><p><span>Item status is already SOLD.</span></p></td><td><p><span>Prevents duplicate sales entries and preserves historical pricing records.</span></p></td></tr><tr><td><p><strong>Borrowed Property Guard</strong></p></td><td><p><span>Item status is ON_LOAN with direction IN.</span></p></td><td><p><span>Blocks sales actions on borrowed items owned by an external contact.</span></p></td></tr><tr><td><p><strong>Bulk Quantity Guard</strong></p></td><td><p><span>Total item quantity is greater than 1 (Total Quantity &gt; 1).</span></p></td><td><p><span>Blocks accidental sales of multi-unit stock. Multi-unit items must be adjusted or split before selling.</span></p></td></tr></table></div><p><span>When an eligible single-unit item is sold, Quick-Sell updates the status to SOLD, records the agreed sale price, and logs the transaction to the history ledger.</span></p><h1 id="h.se7t4rniq8tf"><strong>4.5 Managing Your Business Contacts Directory</strong></h1><p><span>Manage your contacts directly within Tab 2:</span></p><ol start="1"><li><span>Tap the </span><strong>Contacts Directory</strong><span> button in Tab 2.</span></li><li><span>Tap </span><strong>Add Contact</strong><span> to create a profile.</span></li><li><span>Complete contact details: Full Name, Phone, Email, Physical Address, Organization, and internal Notes.</span></li><li><strong>Starred Contact Flag:</strong><span> Toggle the star icon for key clients, preferred buyers, or frequent borrowers. The AI Butler uses starred contacts for priority announcements.</span></li><li><strong>Attaching ID &amp; Tax Scans:</strong><span> Tap </span><strong>Attach Document</strong><span> to capture or import official records:</span></li></ol><ul><li><strong>Government ID Scans:</strong><span> Driver's licenses or passports for equipment loan agreements.</span></li><li><strong>Tax Exemption Scans:</strong><span> State resale certificates or tax exemption documentation.</span></li><li><span>Attachments are automatically organized in the attachments/ folder using standardized date-stamped filenames.</span></li></ul><ol start="6"><li><strong>Direct Communications:</strong><span> Tap the Phone icon (tel:), Message icon (sms:), or Mail icon (mailto:) to contact individuals directly through your device's native apps.</span></li></ol><h2 id="h.a81xeg1udmuw"><strong>Sample Fictitious Contacts Directory</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Contact ID</strong></p></td><td><p><strong>Full Name</strong></p></td><td><p><strong>Organization</strong></p></td><td><p><strong>Phone</strong></p></td><td><p><strong>Email</strong></p></td><td><p><strong>Starred</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>101</span></p></td><td><p><span>Elena Rivera</span></p></td><td><p><span>Rivera Supply Co.</span></p></td><td><p><span>555-0142</span></p></td><td><p><span>elena.rivera@example.com</span></p></td><td><p><span>Yes</span></p></td></tr><tr><td><p><span>102</span></p></td><td><p><span>Marcus Vance</span></p></td><td><p><span>Vance Equipment Rental</span></p></td><td><p><span>555-0183</span></p></td><td><p><span>mvance@example.com</span></p></td><td><p><span>Yes</span></p></td></tr><tr><td><p><span>103</span></p></td><td><p><span>Priya Patel</span></p></td><td><p><span>Northside Trading</span></p></td><td><p><span>555-0194</span></p></td><td><p><span>ppatel@example.com</span></p></td><td><p><span>No</span></p></td></tr></table></div><h2 class="doc-section-title" id="chapter-5-loans-borrowed-items-reminder-messaging">Chapter 5: Loans, Borrowed Items &amp; Reminder Messaging</h2><h1 id="h.zhcykyb14tky"><strong>5.1 Outbound (OUT) vs. Inbound (IN) Explained</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Functional Characteristic</strong></p></td><td><p><strong>Outbound Loans (OUT)</strong></p></td><td><p><strong>Inbound Loans (IN)</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Ownership Status</strong></p></td><td><p><span>Owned by you; loaned to an outside party.</span></p></td><td><p><span>Owned by an outside contact; borrowed into your care.</span></p></td></tr><tr><td><p><strong>Asset Valuation Reports</strong></p></td><td><p><span>Included in your total asset value calculations.</span></p></td><td><p><span>Excluded from your asset valuations to prevent inflated totals.</span></p></td></tr><tr><td><p><strong>Sales &amp; Marketplace Listings</strong></p></td><td><p><span>Can be prepared for future sale upon return.</span></p></td><td><p><span>Strictly excluded from sales listings and liquidation drafts.</span></p></td></tr><tr><td><p><strong>Quick-Sell Protection</strong></p></td><td><p><span>Requires confirmation before selling.</span></p></td><td><p><span>Blocked by the Borrowed Property Guard.</span></p></td></tr><tr><td><p><strong>Reminder Focus</strong></p></td><td><p><span>Generates return reminders sent to the borrower.</span></p></td><td><p><span>Tracks due dates so you return items to the owner on time.</span></p></td></tr></table></div><h1 id="h.se9kgwdsnoj9"><strong>5.2 Using the Loan Reminder Card</strong></h1><p><span>Manage active loans using the Loan Reminder Card:</span></p><ol start="1"><li><span>Open an item marked ON_LOAN in the Item Inspector Sheet.</span></li><li><span>Confirm the loan direction (OUT or IN), linked contact (e.g., Marcus Vance, 555-0183), and agreed return date.</span></li><li><span>Tap </span><strong>Prepare SMS Reminder</strong><span>.</span></li><li><span>Stuffatory opens your device's messaging app with a pre-drafted message that includes the item title, return due date, and your return callback number from Settings (e.g., 555-0100).</span></li><li><span>Review the text and tap Send.</span></li></ol><h1 id="h.2sgbmbpyzejb"><strong>5.3 Multi-Recipient SMS Note</strong></h1><p><span>When sending loan reminders or inventory announcements to multiple contacts on iOS devices, verify that all intended phone numbers appear correctly in Apple Messages before sending. If numbers are missing, select the contacts directly from your device address book.</span></p><h2 class="doc-section-title" id="chapter-6-tab-3-ai-butler-utilities">Chapter 6: Tab 3 — AI Butler &amp; Utilities</h2><h1 id="h.qxw4i4gw81op"><strong>6.1 Interacting by Text or Voice</strong></h1><p><span>The AI Butler in Tab 3 helps you manage your catalog through natural conversation:</span></p><ul><li><strong>Text Input:</strong><span> Type questions or commands into the message bar (e.g., </span><em>"Show unassigned items"</em><span> or </span><em>"Draft an ad for the ApexPro drill"</em><span>).</span></li><li><strong>Voice Dictation:</strong><span> Tap the </span><strong>Microphone</strong><span> icon to dictate hands-free using your device's speech recognition engine.</span></li><li><strong>Text-to-Speech (TTS):</strong><span> Tap the </span><strong>Speaker</strong><span> icon on any Butler reply to hear the response read aloud.</span></li><li><strong>Verbosity Slider:</strong><span> Adjust response lengths using the slider:</span></li></ul><ul><li><em>Concise:</em><span> Short, direct factual answers and numerical summaries.</span></li><li><em>Balanced:</em><span> Standard operational assistance with full context.</span></li><li><em>Detailed:</em><span> Comprehensive marketplace drafts, detailed condition reports, and expanded valuation summaries.</span></li></ul><ul><li><strong>Greeting Behavior:</strong><span> The Butler opens conversations using your configured salutation preferences (e.g., </span><em>"Good morning, Ms. Carter Jr."</em><span>).</span></li></ul><h1 id="h.k8d7lid9c18z"><strong>6.2 Live Context &amp; Safety Boundaries</strong></h1><p><span>When processing requests, the Butler references your current catalog context:</span></p><ul><li><span>Active inventory items, quantities, and condition notes.</span></li><li><span>Hierarchical storage locations and structural relationships.</span></li><li><span>Starred business contacts and loan statuses.</span></li></ul><p><span>The Butler also respects safety boundaries:</span></p><ul><li><strong>Borrowed Property Protection:</strong><span> Items marked ON_LOAN with direction IN are never included in sales listings, liquidation suggestions, or total asset valuations.</span></li><li><strong>Human Approval for Communications:</strong><span> The Butler generates drafts for loan reminders or sales announcements, but never sends messages without your review and approval.</span></li></ul><h1 id="h.pz7dakck7dgo"><strong>6.3 Core AI Butler Workflows with Sample Examples</strong></h1><h2 id="h.7kgvb8usgpwc"><strong>Workflow A: Enriching Existing Items &amp; Writing Ad Copy</strong></h2><ul><li><strong>User Input:</strong><span> </span><em>"Update the Countertop Microwave Oven to For Sale at $45 and write a clean marketplace ad."</em></li><li><strong>Butler Response:</strong><span> Updates status to FOR_SALE, sets price to $45.00, and drafts ad copy:<br></span><em>"Countertop Microwave Oven - 1000W clean compact unit. Works great, heats fast! $45 cash and carry."</em></li></ul><h2 id="h.2qs1jcgbiuj"><strong>Workflow B: Creating New Items Conversationally</strong></h2><ul><li><strong>User Input:</strong><span> </span><em>"Add an ApexPro 20V Cordless Drill. It's a 1/2-inch compact brushless drill driver, includes 2.0Ah battery pack and charger. Put it in Central Warehouse, Aisle 2, Shelf B. Category Tool, status Keep, value $89."</em></li><li><strong>Butler Response:</strong><span> Creates the catalog entry:</span></li></ul><ul><li><span>Title: ApexPro 20V Cordless Drill</span></li><li><span>Long Description: 1/2-inch compact brushless drill driver, includes 2.0Ah battery pack and charger</span></li><li><span>Location: Central Warehouse &gt; Aisle 2 &gt; Shelf B</span></li><li><span>Category: TOOL | Status: KEEP | Price: $89.00</span></li></ul><h2 id="h.iudewry6umw3"><strong>Workflow C: Available Item Notifications</strong></h2><ul><li><strong>User Input:</strong><span> </span><em>"Draft an availability note for the portable 12V folding solar panel."</em></li><li><strong>Butler Response:</strong><span> Generates a shareable summary:<br></span><em>Item Notice: Portable 12V Folding Solar Panel | Status: For Sale | Asking Price: $35.00 | Location: Central Warehouse. Ready for pickup. Direct inquiries to owner at 555-0100. — Your Stuffatory Butler</em></li></ul><h2 id="h.7rh61rhg92qn"><strong>Workflow D: Inventory Valuation Reports by Location &amp; Category</strong></h2><p><span>The Butler can group asset values across your storage locations and categories. The table below illustrates a completely fictitious sample inventory valuation report:</span></p><div class="table-wrap"><table><thead><tr><td><p><strong>Facility &amp; Sub-Location Path</strong></p></td><td><p><strong>Category Breakdown</strong></p></td><td><p><strong>Valuation Total</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>Harbor Bay &gt; Dock Shed</span></p></td><td><p><span>Tools ($250.00) + General / Equipment ($1,200.00)</span></p></td><td><p><span>$1,450.00</span></p></td></tr><tr><td><p><span>Maple Street Home &gt; Guest Room</span></p></td><td><p><span>General / Appliances ($425.00)</span></p></td><td><p><span>$425.00</span></p></td></tr><tr><td><p><span>Oakridge Depot</span></p></td><td><p><span>Clothing ($4,800.00)</span></p></td><td><p><span>$4,800.00</span></p></td></tr><tr><td><p><span>Retail Annex &gt; Aisle 1 &gt; Shelf 1A</span></p></td><td><p><span>Clothing ($920.00)</span></p></td><td><p><span>$920.00</span></p></td></tr><tr><td><p><span>Supply Room &gt; Aisle 3 &gt; Shelf 3B</span></p></td><td><p><span>Clothing ($680.00)</span></p></td><td><p><span>$680.00</span></p></td></tr><tr><td><p><span>Pinecrest Garage</span></p></td><td><p><span>Vehicles ($8,500.00) + Tools ($650.00) + General ($325.00)</span></p></td><td><p><span>$9,475.00</span></p></td></tr><tr><td><p><span>Pinecrest Garage &gt; Bay 2</span></p></td><td><p><span>Tools ($150.00)</span></p></td><td><p><span>$150.00</span></p></td></tr><tr><td><p><span>Unassigned</span></p></td><td><p><span>General ($0.00)</span></p></td><td><p><span>$0.00</span></p></td></tr><tr><td><p><strong>Combined Asset Subtotal</strong></p></td><td><p><strong>All Categories Across Listed Nodes</strong></p></td><td><p><strong>$17,900.00</strong></p></td></tr></table></div><h2 id="h.90nsvh5lekr"><strong>Workflow E: Starred Contacts Broadcast Drafts</strong></h2><ul><li><strong>User Input:</strong><span> </span><em>"Draft a clearance text for my starred contacts for the heavyweight canvas work coat, navy fleece hoodie, and window cleaning kit."</em></li><li><strong>Butler Response:</strong><span> Generates a message for your review (addressed to starred contacts Elena Rivera and Marcus Vance):<br></span><em>"Clearance Notice: Selling excess shop gear: Heavyweight Canvas Work Coat ($80.00), Navy Fleece Hoodie ($20.00), and Window Cleaning Kit with Squeegee ($15.00). All items clean and functional. Let me know if you want any of these held for pickup today."</em></li></ul><h2 id="h.2t0nbenvxg3d"><strong>Workflow F: Focused Item Mode (Amber Banner)</strong></h2><p><span>Sending an item from Tab 2 to Tab 3 displays an </span><strong>Amber Focused Item Banner</strong><span> across the top of the screen. While this banner is active, subsequent questions and commands apply directly to that selected item until you dismiss it.</span></p><h1 id="h.efr5wkl35fy1"><strong>6.4 Administrative Dialogs &amp; Utilities in Tab 3</strong></h1><p><span>Access management utilities from the menu in Tab 3:</span></p><ul><li><strong>Product Categories &amp; Custom Schemas:</strong><span> Add custom product categories and define custom fields (e.g., shoe sizes, amp ratings).</span></li><li><strong>Storage Location Tree Management:</strong><span> Reorganize storage structures, add parent or child nodes, and assign facility GPS pins.</span></li><li><strong>Owner Settings &amp; Salutation Preferences:</strong><span> Update your callback phone number and adjust Butler greeting preferences.</span></li><li><strong>Database Backup &amp; System Recovery:</strong><span> Create database snapshots, restore from previous backups, and review system status.</span></li></ul><h2 class="doc-section-title" id="chapter-7-organizing-locations-multi-location-stock-attachme">Chapter 7: Organizing Locations, Multi-Location Stock &amp; Attachments</h2><h1 id="h.gi2uuq78oawg"><strong>7.1 Best Practices for Designing Storage Trees</strong></h1><p><span>Organize your storage locations to match physical movement through your spaces:</span></p><ul><li><strong>Level 1 (Facility):</strong><span> Name the primary building or property (e.g., Oakridge Depot, Maple Street Home, Pinecrest Garage).</span></li><li><strong>Level 2 (Zone / Aisle):</strong><span> Identify the room, dock, or corridor (e.g., Dock Shed, Aisle 1, Guest Room).</span></li><li><strong>Level 3 (Container / Shelf):</strong><span> Specify the exact shelf or bin (e.g., Shelf 1A, Bay 2, Bin 04).</span></li></ul><p><span>A consistent structure speeds up item searches and simplifies stock counts.</span></p><h1 id="h.yack44vex9s0"><strong>7.2 Single-Location vs. Multi-Location Stock Allocations</strong></h1><ul><li><strong>Single-Location Records:</strong><span> Items kept in one place link directly to a single node in your storage tree.</span></li><li><strong>Multi-Location Split Records:</strong><span> For items distributed across multiple locations, assign counts to each location individually. The item profile displays a consolidated path summary, while inventory totals recalculate automatically as allocations change.</span></li></ul><h1 id="h.kcmjulm9c1lr"><strong>7.3 GPS Pin Inheritance</strong></h1><p><span>To save time when cataloging:</span></p><ol start="1"><li><span>Assign GPS coordinates to your primary facility once (e.g., 40.000000,-75.000000).</span></li><li><span>Any items cataloged inside that facility automatically inherit the facility's coordinates.</span></li><li><span>If an item is stored outdoors or in a separate yard, you can override inherited coordinates by capturing a custom GPS pin on the item's profile.</span></li></ol><h1 id="h.m3si7uoj0bnu"><strong>7.4 Document &amp; Photo File Organization</strong></h1><p><span>Contact identification cards and tax documents are stored in the attachments/ folder. The app names these files automatically using the record ID, contact name, document type, and date (fictitious sample shown for Elena Rivera):</span></p><ul><li><span>CONTACT_101_Rivera_GOVID_20261221.jpg</span></li><li><span>CONTACT_101_Rivera_TAXID_20261221.jpg</span></li></ul><p><span>This standardized naming helps keep your files organized and identifiable during manual backups or file transfers.</span></p><h2 class="doc-section-title" id="chapter-8-backups-restore-disaster-recovery-for-everyday-use">Chapter 8: Backups, Restore &amp; Disaster Recovery (For Everyday Users)</h2><h1 id="h.b5guh7clw656"><strong>8.1 Stuffatory's Three-Layer Safety Net</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Safety Layer</strong></p></td><td><p><strong>Filename &amp; Storage Format</strong></p></td><td><p><strong>Primary Function &amp; Protection Scope</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Layer 1: Manual Database Backup</strong></p></td><td><p><span>Stuffatory_Backup_YYYYMMDD_HHMMSS.db in backups/</span></p></td><td><p><span>Complete snapshot of items, locations, schemas, and contact cards, created on demand.</span></p></td></tr><tr><td><p><strong>Layer 2: Pre-Restore Safety Snapshot</strong></p></td><td><p><span>Stuffatory_PreRestore_YYYYMMDD_HHMMSS.db in backups/</span></p></td><td><p><span>Automated backup taken immediately before restoring another database, ensuring you can undo an accidental restore.</span></p></td></tr><tr><td><p><strong>Layer 3: Transaction History Log</strong></p></td><td><p><span>stuffatory_transaction_history.txt in history/</span></p></td><td><p><span>Independent, append-only plain-text ledger recording every insert, edit, delete, backup, and restore chronologically.</span></p></td></tr></table></div><h1 id="h.78io6w84tlcj"><strong>8.2 Step-by-Step: Creating a Backup</strong></h1><ol start="1"><li><span>Open </span><strong>Tab 3 (Butler &amp; Utilities)</strong><span>.</span></li><li><span>Tap </span><strong>Settings &amp; Utilities</strong><span> and select </span><strong>Backup &amp; Disaster Recovery</strong><span>.</span></li><li><span>Tap </span><strong>Create Database Backup Now</strong><span>.</span></li><li><span>The system creates a timestamped .db file in your backups/ directory and logs the event to your history ledger.</span></li></ol><h1 id="h.iiv7cy2g5z16"><strong>8.3 Step-by-Step: Restoring a Backup Safely</strong></h1><ol start="1"><li><span>Open </span><strong>Tab 3</strong><span> and select </span><strong>Backup &amp; Disaster Recovery</strong><span>.</span></li><li><span>Tap </span><strong>Restore Database From File</strong><span>.</span></li><li><span>Choose the backup file (.db) you want to restore.</span></li><li><span>Stuffatory automatically takes a safety snapshot of your current database (Stuffatory_PreRestore_*.db).</span></li><li><span>The system restores the selected backup and refreshes your catalog.</span></li></ol><h1 id="h.vw60169vfwow"><strong>8.4 Important Reminder About Photos &amp; ID Scans</strong></h1><p><span>Database backup files (.db) store your catalog text, numeric values, categories, contact cards, and locations. </span><strong>They do not contain your photos or document scans.</strong></p><p><strong>Essential Backup Practice:</strong><span> When backing up data to an external drive, computer, or cloud storage, copy both the backups/ folder and the entire attachments/ directory to preserve your images.</span></p><h1 id="h.gxrx9is7tb71"><strong>8.5 Recommended Backup Checklist</strong></h1><ul><li><strong>Weekly:</strong><span> Tap </span><strong>Create Database Backup Now</strong><span> in Tab 3 to keep a recent snapshot on device.</span></li><li><strong>Monthly:</strong><span> Connect your device to a computer or cloud drive and copy the Stuffatory/ folder (including backups/, attachments/, and history/).</span></li><li><strong>Security:</strong><span> Keep your gemini_key.txt file private when making external backups.</span></li><li><strong>Disaster Recovery:</strong><span> If a database file ever becomes unreadable, your records can be reconstructed using the plain-text stuffatory_transaction_history.txt log. See the companion </span><span><a href="https://www.google.com/url?q=https://docs.google.com/document/d/1r5GO2KcsER133lVWR5PzgjwBts_DCt6VtsOrokH1Jh4/edit&amp;sa=D&amp;source=editors&amp;ust=1798090643824565&amp;usg=AOvVaw3Yv2OHU1GPsiDsqAvAu0Kv">Stuffatory — Technical Manual (Public Edition)</a></span><span> for full recovery procedures.</span></li></ul><h2 class="doc-section-title" id="chapter-9-known-limitations-usability-notes-troubleshooting">Chapter 9: Known Limitations, Usability Notes &amp; Troubleshooting</h2><h1 id="h.e5tuclrqsi66"><strong>9.1 Current Usability Notes</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Operational Area</strong></p></td><td><p><strong>Observed Behavior</strong></p></td><td><p><strong>Recommended Procedure</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>GPS Pin Editing</strong></p></td><td><p><span>Saved coordinates may reset to blank when saving an edited item.</span></p></td><td><p><span>Check or recapture the GPS pin before tapping Save (fix scheduled for v1.0.0+2).</span></p></td></tr><tr><td><p><strong>Setting On-Loan Status</strong></p></td><td><p><span>Saving an on-loan item without a linked contact can cause errors.</span></p></td><td><p><span>Always link a Business Contact before saving an item marked ON_LOAN.</span></p></td></tr><tr><td><p><strong>AI Location Relocation</strong></p></td><td><p><span>Butler location updates may take a moment to reflect in search views.</span></p></td><td><p><span>Pull down to refresh or re-select the item in Tab 2 to verify location updates.</span></p></td></tr><tr><td><p><strong>AI Item Creation</strong></p></td><td><p><span>Chat bubbles may briefly display formatting tags during item creation.</span></p></td><td><p><span>The item is created normally; open Tab 2 to verify your new catalog entry.</span></p></td></tr><tr><td><p><strong>Borrowed Item Sales</strong></p></td><td><p><span>The Butler will reject requests to sell borrowed property.</span></p></td><td><p><span>Borrowed (IN) items cannot be sold. Quick-sell is blocked by design.</span></p></td></tr><tr><td><p><strong>Inspector Refresh</strong></p></td><td><p><span>Loan details may take a moment to update in the inspector sheet.</span></p></td><td><p><span>Allow a few seconds after saving an item for updated loan fields to display.</span></p></td></tr><tr><td><p><strong>Multi-Recipient SMS</strong></p></td><td><p><span>iOS Messages may not populate all group recipients automatically.</span></p></td><td><p><span>Verify all recipients appear in the message header before sending on iOS.</span></p></td></tr></table></div><h1 id="h.di0cbumoul"><strong>9.2 Troubleshooting FAQ</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Problem Encountered</strong></p></td><td><p><strong>Probable Cause</strong></p></td><td><p><strong>Corrective Action</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Butler reports API key missing or invalid.</strong></p></td><td><p><span>File name typo or missing file in the documents directory.</span></p></td><td><p><span>Confirm that gemini_key.txt contains only your valid API key and is saved in the primary Stuffatory/ documents folder. Verify internet connectivity.</span></p></td></tr><tr><td><p><strong>Voice dictation or speech output is silent.</strong></p></td><td><p><span>Permissions disabled or audio volume turned down.</span></p></td><td><p><span>Enable Microphone permissions in device settings, check media volume, and confirm on-device speech packs are installed.</span></p></td></tr><tr><td><p><strong>GPS pin remains empty or slow to acquire.</strong></p></td><td><p><span>Location services disabled or weak satellite reception indoors.</span></p></td><td><p><span>Turn on device Location services and step near an exterior window. The system will fall back to your last-known position after 10 seconds.</span></p></td></tr><tr><td><p><strong>Quick-Sell button is disabled or blocked.</strong></p></td><td><p><span>Triggered one of the three safety guards.</span></p></td><td><p><span>Check the item: items marked SOLD cannot be sold again; borrowed items (IN) cannot be sold; multi-unit items (Total Quantity &gt; 1) must be adjusted first.</span></p></td></tr><tr><td><p><strong>Photos or ID scans missing on a new phone.</strong></p></td><td><p><span>Only the database file was moved to the new device.</span></p></td><td><p><span>Copy the entire attachments/ directory from your original device into the new phone's Stuffatory/ documents folder.</span></p></td></tr><tr><td><p><strong>Item accidentally modified or deleted.</strong></p></td><td><p><span>Accidental touch or incorrect field entry.</span></p></td><td><p><span>Tap </span><strong>Undo</strong><span> in the item inspector sheet for recent edits, restore a pre-restore backup, or consult your transaction history log to retrieve the record.</span></p></td></tr></table></div><h2 class="doc-section-title" id="chapter-10-quick-reference-card-glossary">Chapter 10: Quick Reference Card &amp; Glossary</h2><h1 id="h.mpbou9483mif"><strong>10.1 Status &amp; Loan Quick-Reference</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Status Code</strong></p></td><td><p><strong>Direction</strong></p></td><td><p><strong>Intended Purpose</strong></p></td><td><p><strong>Asset Reports</strong></p></td><td><p><strong>Sales Allowed?</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>KEEP</span></p></td><td><p><span>N/A</span></p></td><td><p><span>Active personal or business equipment.</span></p></td><td><p><span>Included</span></p></td><td><p><span>Yes (switch to For Sale or Quick-Sell)</span></p></td></tr><tr><td><p><span>FOR_SALE</span></p></td><td><p><span>N/A</span></p></td><td><p><span>Items available for liquidation or commerce.</span></p></td><td><p><span>Included</span></p></td><td><p><span>Yes (eligible for Quick-Sell)</span></p></td></tr><tr><td><p><span>SOLD</span></p></td><td><p><span>N/A</span></p></td><td><p><span>Historical record of completed sales.</span></p></td><td><p><span>Excluded</span></p></td><td><p><span>No (Already Sold Guard)</span></p></td></tr><tr><td><p><span>ON_LOAN</span></p></td><td><p><span>OUT</span></p></td><td><p><span>Your property currently lent to another party.</span></p></td><td><p><span>Included</span></p></td><td><p><span>Requires status change first</span></p></td></tr><tr><td><p><span>ON_LOAN</span></p></td><td><p><span>IN</span></p></td><td><p><span>Property borrowed from someone else.</span></p></td><td><p><span>Excluded</span></p></td><td><p><span>No (Blocked by Borrowed Property Guard)</span></p></td></tr></table></div><h1 id="h.wu2p2av5u4r0"><strong>10.2 Key File &amp; Folder Paths</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Asset Description</strong></p></td><td><p><strong>Android Storage Path</strong></p></td><td><p><strong>iOS Sandbox Path</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Master Database</strong></p></td><td><p><span>/storage/emulated/0/Documents/Stuffatory/stuffatory_master.db</span></p></td><td><p><span>[App Sandbox]/Documents/Stuffatory/stuffatory_master.db</span></p></td></tr><tr><td><p><strong>Attachments Folder</strong></p></td><td><p><span>/storage/emulated/0/Documents/Stuffatory/attachments/</span></p></td><td><p><span>[App Sandbox]/Documents/Stuffatory/attachments/</span></p></td></tr><tr><td><p><strong>Backups Directory</strong></p></td><td><p><span>/storage/emulated/0/Documents/Stuffatory/backups/</span></p></td><td><p><span>[App Sandbox]/Documents/Stuffatory/backups/</span></p></td></tr><tr><td><p><strong>Transaction Ledger</strong></p></td><td><p><span>/sdcard/projects/stuffatory/history/stuffatory_transaction_history.txt</span></p></td><td><p><span>[App Sandbox]/Documents/Stuffatory/history/stuffatory_transaction_history.txt</span></p></td></tr><tr><td><p><strong>API Key File</strong></p></td><td><p><span>/storage/emulated/0/Documents/Stuffatory/gemini_key.txt</span></p></td><td><p><span>[App Sandbox]/Documents/Stuffatory/gemini_key.txt</span></p></td></tr></table></div><h1 id="h.y9xerik273re"><strong>10.3 Glossary of Stuffatory Terms</strong></h1><ul><li><strong>Ad Copy:</strong><span> Ready-to-use promotional text formatted for online marketplaces like Craigslist, eBay, or Facebook Marketplace.</span></li><li><strong>Allocation:</strong><span> The assigned number of units of an item stored at a specific location.</span></li><li><strong>Baseline Snapshot:</strong><span> A full catalog backup created prior to major updates or database restores.</span></li><li><strong>Breadcrumb Path:</strong><span> A visual location trail showing an item's nested position (e.g., Facility &gt; Aisle &gt; Shelf).</span></li><li><strong>Dual Persistence:</strong><span> Simultaneous saving of all catalog activity to both a local database and a plain-text history log.</span></li><li><strong>Focused Item Banner:</strong><span> An amber banner displayed across Tab 3 indicating that the Butler's focus is locked onto a specific item.</span></li><li><strong>Loan Direction:</strong><span> Identifies whether an item is lent out (OUT) or borrowed (IN).</span></li><li><strong>Product Schema:</strong><span> Category templates (such as CLOTHING or VEHICLE) providing specialized fields for item details.</span></li><li><strong>Quick-Sell Guard:</strong><span> Built-in validation rules that prevent accidental sales of sold items, borrowed goods, or multi-unit stock.</span></li><li><strong>Salutation Toggle:</strong><span> Independent settings that let you customize how the Butler addresses you by title, name, and suffix.</span></li><li><strong>Starred Contact:</strong><span> A priority flag in your contacts directory used to identify key contacts for broadcast notices.</span></li><li><strong>Transaction History Log:</strong><span> An independent, append-only text file recording all catalog operations in chronological order.</span></li><li><strong>Undo Chip:</strong><span> A contextual action button allowing you to quickly reverse recent catalog edits.</span></li></ul></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div><strong>Stuffatory</strong> &mdash; Local-First Inventory &amp; Asset Tracking Documentation (Public Edition)</div>
+      <div>
+        <a href="user-manual-stuffatory.html">User Manual</a> &middot;
+        <a href="tech-manual-stuffatory.html">Technical Manual</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

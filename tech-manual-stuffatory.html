@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stuffatory — Technical Manual (Public Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --label-paper: #F6F3EE;
+  --surface: #FFFFFF;
+  --surface-muted: #EFEAE1;
+  --workshop-slate: #1F2933;
+  --slate-light: #3E4C59;
+  --slate-muted: #616E7C;
+  --packing-kraft: #C89B6E;
+  --kraft-soft: #F7EFE5;
+  --signal-teal: #1D7874;
+  --teal-dark: #145956;
+  --teal-soft: #E6F3F2;
+  --tape-amber: #D97706;
+  --amber-soft: #FEF3C7;
+  --border: #E2DCD3;
+  --border-strong: #CFC7BA;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.05);
+  --shadow-md: 0 6px 20px rgba(31, 41, 51, 0.08);
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--label-paper);
+  color: var(--workshop-slate);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sticky Top Navbar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(31, 41, 51, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--packing-kraft);
+  color: #FFFFFF;
+}
+
+.site-nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--signal-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(200, 155, 110, 0.22);
+  color: #F3DEC5;
+  border: 1px solid rgba(200, 155, 110, 0.45);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #E4E7EB;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.nav-link.active {
+  background: var(--signal-teal);
+  color: #FFFFFF;
+}
+
+.btn-print {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: #F3DEC5;
+  border: 1px solid var(--packing-kraft);
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-print:hover {
+  background: var(--packing-kraft);
+  color: var(--workshop-slate);
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, #1F2933 0%, #243642 60%, #1D4B4A 100%);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200, 155, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 155, 110, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(217, 119, 6, 0.18);
+  color: #FCD34D;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #CBD2D9;
+  max-width: 780px;
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+
+.hero-notice {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #E4E7EB;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 3px solid var(--packing-kraft);
+  padding: 0.55rem 0.9rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  max-width: 820px;
+}
+
+/* Main Shell */
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Sidebar TOC */
+.sidebar {
+  position: sticky;
+  top: 78px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1rem;
+  box-shadow: var(--shadow-sm);
+  max-height: calc(100vh - 102px);
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slate-muted);
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.toc-list a {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--slate-light);
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid transparent;
+  transition: all 0.12s ease;
+}
+
+.toc-list a:hover {
+  background: var(--label-paper);
+  color: var(--signal-teal);
+  border-left-color: var(--signal-teal);
+}
+
+.palette-card {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.swatches {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Main Content Area */
+.doc-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.doc-section-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--workshop-slate);
+  margin: 2.5rem 0 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--packing-kraft);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  scroll-margin-top: 84px;
+}
+
+.doc-section-title:first-child {
+  margin-top: 0;
+}
+
+.doc-main h1 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--workshop-slate);
+  margin: 1.9rem 0 0.65rem;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--signal-teal);
+  line-height: 1.25;
+  scroll-margin-top: 84px;
+}
+
+.doc-main h2 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--signal-teal);
+  margin: 1.4rem 0 0.45rem;
+  line-height: 1.3;
+  scroll-margin-top: 84px;
+}
+
+.doc-main h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--slate-light);
+  margin: 1.1rem 0 0.35rem;
+}
+
+.doc-main p {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  color: var(--workshop-slate);
+}
+
+.doc-main p:empty {
+  display: none;
+}
+
+.doc-main ul, .doc-main ol {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.45rem;
+}
+
+.doc-main li {
+  margin-bottom: 0.4rem;
+  font-size: 0.94rem;
+  color: var(--workshop-slate);
+  line-height: 1.55;
+}
+
+.doc-main li strong, .doc-main p strong {
+  color: #102A43;
+}
+
+.doc-main a {
+  color: var(--signal-teal);
+  text-decoration: underline;
+  text-decoration-color: rgba(29, 120, 116, 0.35);
+  text-underline-offset: 2px;
+}
+
+.doc-main a:hover {
+  color: var(--teal-dark);
+  text-decoration-color: var(--teal-dark);
+}
+
+.mono-inline {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-muted);
+  color: #134E4A;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  word-break: break-word;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0 1.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.doc-main table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0;
+  background: var(--surface);
+}
+
+.doc-main thead th,
+.doc-main thead td {
+  background: var(--workshop-slate);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 2px solid var(--packing-kraft);
+  vertical-align: bottom;
+}
+
+.doc-main thead td p,
+.doc-main thead th p {
+  color: #FFFFFF;
+  margin: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.doc-main tbody td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--workshop-slate);
+}
+
+.doc-main tbody td p {
+  margin: 0;
+  font-size: 0.87rem;
+}
+
+.doc-main tbody tr:nth-child(even) td {
+  background: #FAF8F4;
+}
+
+.doc-main tbody tr:hover td {
+  background: var(--teal-soft);
+}
+
+.doc-main tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--workshop-slate);
+  color: #CBD2D9;
+  border-top: 3px solid var(--packing-kraft);
+  padding: 1.75rem 1.5rem;
+  font-size: 0.85rem;
+}
+
+.site-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-footer a {
+  color: #F3DEC5;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+  .doc-main {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+/* Print */
+@media print {
+  .site-nav, .sidebar, .btn-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF;
+  }
+  .hero {
+    background: #1F2933 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .layout {
+    display: block;
+    padding: 0;
+  }
+  .doc-main {
+    border: none;
+    box-shadow: none;
+    padding: 1rem 0;
+  }
+  .table-wrap {
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="#">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/>
+            <path d="M12 22V12"/>
+          </svg>
+        </div>
+        <span class="brand-text">Stuffatory</span>
+        <span class="brand-badge">Public Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Documentation navigation">
+        <a class="nav-link " href="user-manual-stuffatory.html">User Manual</a>
+        <a class="nav-link active" href="tech-manual-stuffatory.html">Technical Manual</a>
+        <button class="btn-print" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker">Engineering &amp; Architecture Specification</div>
+      <h1>Stuffatory — Technical Manual (Public Edition)</h1>
+      <p class="hero-subtitle">System Architecture, SQLite Schema v9, Disaster Recovery Log Protocol, Developer Pipeline, AI Contracts &amp; Cloud CI/CD Reference</p>
+      <div class="hero-notice">Public Edition Notice: This engineering reference uses strictly fictitious sample names, contacts, identifiers, repository URLs, coordinates, and database records for public viewing.</div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Page sections">
+      <div class="sidebar-title">On This Page</div>
+      <ul class="toc-list">
+        <li><a href="#document-control-engineering-metadata">Document Control &amp; Engineering Metadata</a></li>
+<li><a href="#technical-changes-additions-captured-through-december-21-202">Technical Changes &amp; Additions Captured Through December 21, 2026</a></li>
+<li><a href="#table-of-contents">Table of Contents</a></li>
+<li><a href="#section-1-system-architecture-technology-stack">Section 1: System Architecture &amp; Technology Stack</a></li>
+<li><a href="#section-2-complete-database-documentation-stuffatorymasterdb">Section 2: Complete Database Documentation (stuffatory_master.db — Schema v9)</a></li>
+<li><a href="#section-3-append-only-transaction-history-csv-log-disaster-r">Section 3: Append-Only Transaction History CSV Log (Disaster Recovery &amp; Audit)</a></li>
+<li><a href="#section-4-complete-project-repository-structure-all-files-fo">Section 4: Complete Project Repository Structure — All Files &amp; Folder Paths</a></li>
+<li><a href="#section-5-host-build-cache-staging-runtime-proot-container-f">Section 5: Host, Build Cache, Staging, Runtime &amp; PRoot Container Folder Map</a></li>
+<li><a href="#section-6-shell-scripts-developer-automation-pipeline">Section 6: Shell Scripts &amp; Developer Automation Pipeline</a></li>
+<li><a href="#section-7-ai-butler-protocol-structured-json-contracts">Section 7: AI Butler Protocol &amp; Structured JSON Contracts</a></li>
+<li><a href="#section-8-cross-platform-ios-build-cloud-cicd-codemagic">Section 8: Cross-Platform iOS Build &amp; Cloud CI/CD (Codemagic)</a></li>
+<li><a href="#section-9-security-privacy-configuration-hygiene">Section 9: Security, Privacy &amp; Configuration Hygiene</a></li>
+<li><a href="#section-10-known-issues-code-drift-maintenance-backlog-dec-1">Section 10: Known Issues, Code Drift &amp; Maintenance Backlog (Dec 17–21, 2026 Audit)</a></li>
+<li><a href="#section-11-next-release-engineering-checklist-1002">Section 11: Next-Release Engineering Checklist (1.0.0+2+)</a></li>
+<li><a href="#appendix-engineering-chronicle-build-environment-milestones">Appendix: Engineering Chronicle &amp; Build Environment Milestones</a></li>
+      </ul>
+      <div class="palette-card">
+        <div class="sidebar-title" style="border:none;margin-bottom:0.25rem;padding-bottom:0;">Brand Palette</div>
+        <div class="swatches" title="Stuffatory Design Tokens">
+          <div class="swatch" style="background:#F6F3EE" title="Label Paper #F6F3EE"></div>
+          <div class="swatch" style="background:#1F2933" title="Workshop Slate #1F2933"></div>
+          <div class="swatch" style="background:#C89B6E" title="Packing Kraft #C89B6E"></div>
+          <div class="swatch" style="background:#1D7874" title="Signal Teal #1D7874"></div>
+          <div class="swatch" style="background:#D97706" title="Tape Amber #D97706"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="doc-main"><h2 class="doc-section-title" id="document-control-engineering-metadata">Document Control &amp; Engineering Metadata</h2><div class="table-wrap"><table><thead><tr><td><p><strong>Metadata Field</strong></p></td><td><p><strong>Specification &amp; Implementation Value</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Publication Title</strong></p></td><td><p><span>Stuffatory — Technical Manual (Public Edition — Standalone Engineering Specification)</span></p></td></tr><tr><td><p><strong>Application Name</strong></p></td><td><p><span>Stuffatory (Dart package: stuffatory)</span></p></td></tr><tr><td><p><strong>Version &amp; Build Identifiers</strong></p></td><td><p><span>Version 1.0.0+1 | Application ID / Bundle ID: com.example.stuffatory</span></p></td></tr><tr><td><p><strong>Author / Product Owner</strong></p></td><td><p><span>Alex M. Carter (Sample Public Credit)</span></p></td></tr><tr><td><p><strong>Target Platforms</strong></p></td><td><p><span>Android (ARM64 Debug APK via Termux / Ubuntu PRoot) &amp; iOS 15.0+ (Unsigned Cloud CI/CD Verification &amp; TestFlight via Codemagic)</span></p></td></tr><tr><td><p><strong>Source Repository</strong></p></td><td><p><span>github.com/example-org/stuffatory (branch: main; sample verified unsigned iOS build commit: a1b2c3d)</span></p></td></tr><tr><td><p><strong>Document Edition</strong></p></td><td><p><span>December 21, 2026 (Public Edition — SQLite Schema v9 + RFC-4180 CSV Transaction History Log + Dec 17–21 Audit)</span></p></td></tr><tr><td><p><strong>Companion Publications</strong></p></td><td><p><span><a href="https://www.google.com/url?q=https://docs.google.com/document/d/1Ess6sUcENl2fKcevWXGed563Tho95zz8q1P-ZVmonTk/edit&amp;sa=D&amp;source=editors&amp;ust=1798090882044996&amp;usg=AOvVaw0bRnYnwSLP6rKEWLAbgHHX">Stuffatory — User Manual (Public Edition)</a></span><span> (End-User Operations Manual); companion Host &amp; Container Backup Runbook (internal document omitted from public release)</span></p></td></tr><tr><td><p><strong>Brand Design Tokens</strong></p></td><td><p><span>Label Paper (#F6F3EE), Workshop Slate (#1F2933), Packing Kraft (#C89B6E), Signal Teal (#1D7874), Tape Amber (#D97706)</span></p></td></tr><tr><td><p><strong>Typography Hierarchy</strong></p></td><td><p><span>Display: Space Grotesk; Body / UI: Inter; Monospace / Code: IBM Plex Mono</span></p></td></tr></table></div><h2 class="doc-section-title" id="technical-changes-additions-captured-through-december-21-202">Technical Changes &amp; Additions Captured Through December 21, 2026</h2><ul><li><strong>SQLite Schema v7 through v9 Structural Evolution:</strong><span> Full physical deployment of hierarchical self-referencing locations, normalized multi-location stock tracking via item_locations, dual-table geographic tagging (items.gps_coordinates and locations.gps_coordinates), verified contact fields (contacts.email and contacts.is_starred), and explicit bidirectional loan tracking (items.loan_direction defaulting to 'OUT' versus 'IN').</span></li><li><strong>Append-Only Disaster Recovery Log Protocol (TransactionHistoryService):</strong><span> Implementation of an independent durability engine formatting database mutations into RFC-4180 CSV lines via an asynchronous single-threaded FIFO queue with forced disk flushes, backed by the verified Python patching tool scripts/patch_stuffatory_tx_history.py. Includes a deterministic four-step database reconstruction algorithm.</span></li><li><strong>Pocket Workstation Host Baseline &amp; Container Backup Architecture:</strong><span> Documents the portable host and container layout using proot-distro 5.10.3+, proot 5.1.107+, the migrated rootfs directory ($HOME/.local/share/proot-distro/installed-rootfs/ubuntu/), the ~21.5 GB total container footprint, coexisting developer toolchains, and the multi-strategy ~/backup-dev-env.sh dual-archive backup pipeline.</span></li><li><strong>Apple Silicon Cloud CI/CD Pipeline Verification:</strong><span> Verified green unsigned compilation on Codemagic (mac_mini_m2, Xcode 16, Flutter 3.50.0) generating an uncompressed 19.4 MB Runner.app.zip (illustrative commit a1b2c3d) with zero local macOS dependency, alongside prepared configuration for Stage 2 Apple Developer Program TestFlight deployment.</span></li><li><strong>Static Analysis, Runtime Defect &amp; Code Drift Audit (December 17–21, 2026):</strong><span> Exhaustive eleven-point remediation backlog covering editing controller omissions, loan contact validation guards, AI location reset flags, block marker stripping, write-on-view query side effects, and active model identifier comment drift (gemini-3.5-flash-lite vs gemini-3.8-flash).</span></li></ul><h2 class="doc-section-title" id="table-of-contents">Table of Contents</h2><ul><li><span>Section 1: System Architecture &amp; Technology Stack</span></li><li><span>Section 2: Complete Database Documentation (stuffatory_master.db — Schema v9)</span></li><li><span>Section 3: Append-Only Transaction History CSV Log (Disaster Recovery &amp; Audit)</span></li><li><span>Section 4: Complete Project Repository Structure — All Files &amp; Folder Paths</span></li><li><span>Section 5: Host, Build Cache, Staging, Runtime &amp; PRoot Container Folder Map</span></li><li><span>Section 6: Shell Scripts &amp; Developer Automation Pipeline</span></li><li><span>Section 7: AI Butler Protocol &amp; Structured JSON Contracts</span></li><li><span>Section 8: Cross-Platform iOS Build &amp; Cloud CI/CD (Codemagic)</span></li><li><span>Section 9: Security, Privacy &amp; Configuration Hygiene</span></li><li><span>Section 10: Known Issues, Code Drift &amp; Maintenance Backlog (Dec 17–21, 2026 Audit)</span></li><li><span>Section 11: Next-Release Engineering Checklist (1.0.0+2+)</span></li><li><span>Appendix: Engineering Chronicle &amp; Build Environment Milestones</span></li></ul><h2 class="doc-section-title" id="section-1-system-architecture-technology-stack">Section 1: System Architecture &amp; Technology Stack</h2><p><span>Stuffatory is engineered as a local-first mobile client application developed in Dart utilizing the Flutter framework. All transactional data, item metadata, contact rosters, and location hierarchies reside directly on device storage within an embedded SQLite database engine accessed through the sqflite plugin. External cloud communications are restricted exclusively to direct REST calls over HTTPS to Google's Gemini Developer API for optional natural language parsing, ad copy authoring, and inventory triage. The system operates with zero required cloud accounts, zero subscription backends, and full offline functional parity for all core inventory management, lookup, and lending capabilities.</span></p><h1 id="h.vjd6e7gfe5t1"><strong>Layered Runtime Architecture</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>System Architectural Layer</strong></p></td><td><p><strong>Primary Components &amp; Classes</strong></p></td><td><p><strong>Execution Responsibilities &amp; Runtime Behaviors</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Presentation Layer</strong></p></td><td><p><span>lib/screens/capture_screen.dart, lib/screens/lookup_screen.dart, lib/screens/butler_utilities_screen.dart, lib/widgets/item_detail_sheet.dart, lib/widgets/location_picker_card.dart, lib/widgets/loan_reminder_card.dart</span></p></td><td><p><span>Managed via an IndexedStack three-tab shell. IndexedStack maintains all screen element subtrees active in memory simultaneously. State parameters, draft input text, scroll positions, and interactive conversational histories in the Butler chat interface survive tab switches without re-initialization.</span></p></td></tr><tr><td><p><strong>Application Service Layer</strong></p></td><td><p><span>lib/services/location_gps_service.dart, lib/services/gemini_butler_service.dart, lib/services/storage_service.dart, lib/services/database_helper.dart, lib/services/transaction_history_service.dart</span></p></td><td><p><span>Singleton services managing hardware GPS capture, direct REST prompting with Google Gemini, external directory permissions, relational transaction orchestration, automatic SQLite WAL truncation, and transaction log streaming.</span></p></td></tr><tr><td><p><strong>Data Persistence Layer</strong></p></td><td><p><span>stuffatory_master.db (SQLite WAL), stuffatory_transaction_history.txt (RFC-4180 CSV), attachments/, backups/</span></p></td><td><p><span>Dual-engine persistence model. The primary relational store operates under SQLite Write-Ahead Logging (WAL) with strict foreign keys. Concurrently, all state mutations are mirrored into an append-only RFC-4180 text log on external storage for disaster recovery.</span></p></td></tr></table></div><h1 id="h.kp3a1ruemmio"><strong>UI Visual System</strong></h1><p><span>Stuffatory implements Material Design 3 seeded from a foundational Slate tone (#1F2933), systematically overridden by brand color tokens across interactive surfaces:</span></p><ul><li><strong>Workshop Slate (#1F2933):</strong><span> Primary text, dark app bar surfaces, container boundaries, and major structural framing.</span></li><li><strong>Label Paper (#F6F3EE):</strong><span> Scaffolding canvas, sheet backgrounds, card fill surfaces, and clean text inputs.</span></li><li><strong>Packing Kraft (#C89B6E):</strong><span> Secondary cards, item allocation pill accents, and catalog categorizations.</span></li><li><strong>Signal Teal (#1D7874):</strong><span> Primary action buttons, active navigation indicators, progress bars, and valid status badges.</span></li><li><strong>Tape Amber (#D97706):</strong><span> Loan warnings, overdue item alerts, financial highlights, and deletion confirmations.</span></li></ul><h1 id="h.l9i31lmage5y"><strong>Pinned Dependency &amp; Toolchain Stack</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Package / Toolchain Dependency</strong></p></td><td><p><strong>Declared Version</strong></p></td><td><p><strong>Resolved / Runtime Engine</strong></p></td><td><p><strong>Functional Scope &amp; Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>Flutter SDK</span></p></td><td><p><span>3.50.0 (stable)</span></p></td><td><p><span>Channel stable; Linux ARM64</span></p></td><td><p><span>Pinned compilation toolchain within PRoot container. Android SDK 36.0.0; OpenJDK 17.0.12.</span></p></td></tr><tr><td><p><span>Dart SDK</span></p></td><td><p><span>&gt;=3.0.0 &lt;4.0.0</span></p></td><td><p><span>3.14.0 (ARM64 runtime)</span></p></td><td><p><span>Core language runtime across Termux/PRoot host and Codemagic CI/CD workers.</span></p></td></tr><tr><td><p><span>sqflite</span></p></td><td><p><span>^2.3.3</span></p></td><td><p><span>2.4.6 (Darwin/Android)</span></p></td><td><p><span>SQLite platform wrapper. Uses sqflite_android 2.4.6 and sqflite_darwin 2.4.6 under the hood.</span></p></td></tr><tr><td><p><span>path</span></p></td><td><p><span>^1.9.0</span></p></td><td><p><span>1.9.0</span></p></td><td><p><span>Filesystem path normalization across POSIX Linux, Android emulated storage, and Darwin.</span></p></td></tr><tr><td><p><span>path_provider</span></p></td><td><p><span>^2.1.3</span></p></td><td><p><span>2.1.3</span></p></td><td><p><span>Platform channel resolving app documents, application support, and temporary storage paths.</span></p></td></tr><tr><td><p><span>permission_handler</span></p></td><td><p><span>^11.3.1</span></p></td><td><p><span>11.4.0</span></p></td><td><p><span>Runtime permission negotiation: MANAGE_EXTERNAL_STORAGE, CAMERA, RECORD_AUDIO.</span></p></td></tr><tr><td><p><span>image_picker</span></p></td><td><p><span>^1.1.2</span></p></td><td><p><span>1.1.2</span></p></td><td><p><span>Camera capture and gallery selection. Pinned to imageQuality: 85 to limit memory spikes.</span></p></td></tr><tr><td><p><span>url_launcher</span></p></td><td><p><span>^6.3.0</span></p></td><td><p><span>6.3.0</span></p></td><td><p><span>Native OS URI handler invocation for tel:, sms:, mailto:, and Google Maps navigation.</span></p></td></tr><tr><td><p><span>intl</span></p></td><td><p><span>^0.19.0</span></p></td><td><p><span>0.19.0</span></p></td><td><p><span>Formats ISO timestamps, receipt dates (yyyyMMdd_HHmmss), and currency strings.</span></p></td></tr><tr><td><p><span>flutter_tts</span></p></td><td><p><span>4.2.5</span></p></td><td><p><span>4.2.5</span></p></td><td><p><span>Text-to-speech engine providing conversational audio playback for Gemini Butler responses.</span></p></td></tr><tr><td><p><span>speech_to_text</span></p></td><td><p><span>7.5.0</span></p></td><td><p><span>7.5.0</span></p></td><td><p><span>Hardware microphone speech recognition for voice capture fields and conversational voice prompts.</span></p></td></tr><tr><td><p><span>geolocator</span></p></td><td><p><span>13.0.4</span></p></td><td><p><span>13.0.4</span></p></td><td><p><span>Hardware GPS interface with 10-second timeout, falling back gracefully to last-known device coordinates.</span></p></td></tr><tr><td><p><span>uuid</span></p></td><td><p><span>4.6.0</span></p></td><td><p><span>4.6.0</span></p></td><td><p><span>Transitive internal dependency providing unique identifiers for temporary operational files.</span></p></td></tr><tr><td><p><span>flutter_lints</span></p></td><td><p><span>^3.0.0</span></p></td><td><p><span>3.0.2 (lints 3.0.0)</span></p></td><td><p><span>Static analysis ruleset enforcing Dart idioms and codebase consistency.</span></p></td></tr></table></div><h2 class="doc-section-title" id="section-2-complete-database-documentation-stuffatorymasterdb">Section 2: Complete Database Documentation (stuffatory_master.db — Schema v9)</h2><h1 id="h.t2ftu21k4eh0"><strong>Physical Storage Paths</strong></h1><ul><li><strong>Android Physical Location:</strong><span> /storage/emulated/0/Documents/Stuffatory/stuffatory_master.db (sidecar write-ahead and lock files: stuffatory_master.db-wal, stuffatory_master.db-shm, and rollback journal stuffatory_master.db-journal).</span></li><li><strong>iOS / Sandbox Fallback Location:</strong><span> </span><span class="mono-inline">&lt;getApplicationDocumentsDirectory()&gt;/Stuffatory/stuffatory_master.db</span></li></ul><h1 id="h.21dhjr6d713d"><strong>Schema Migration History (v1 through v9)</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Schema Version</strong></p></td><td><p><strong>Target Release Date</strong></p></td><td><p><strong>Schema Alterations &amp; Engineering Justification</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>v1</strong></p></td><td><p><span>November 16, 2026</span></p></td><td><p><span>Initial database creation: base items table (9 columns), dynamic product_schemas table, and contacts table (8 columns). Pre-seeded schemas for GENERAL, CLOTHING, and VEHICLE.</span></p></td></tr><tr><td><p><strong>v2</strong></p></td><td><p><span>November 2026</span></p></td><td><p><span>Added items.ad_copy TEXT DEFAULT '' to store long-form AI-generated marketplace marketing text.</span></p></td></tr><tr><td><p><strong>v3</strong></p></td><td><p><span>November 2026</span></p></td><td><p><span>Added items.short_description TEXT DEFAULT '' for compact list rendering; fully implemented updateItem, deleteItem, and getItemById CRUD APIs.</span></p></td></tr><tr><td><p><strong>v4</strong></p></td><td><p><span>November 2026</span></p></td><td><p><span>Intermediate migration iteration establishing index structures prior to dedicated lending columns.</span></p></td></tr><tr><td><p><strong>v5</strong></p></td><td><p><span>November 2026</span></p></td><td><p><span>Added 5 dedicated lending columns to items: loaned_to_contact_id, loaned_to_name, loaned_to_phone, loan_date, return_date. Created app_settings table to persist user_phone.</span></p></td></tr><tr><td><p><strong>v6</strong></p></td><td><p><span>November 2026</span></p></td><td><p><span>Intermediate maintenance migration stabilizing schema constraints prior to tree-based location nesting.</span></p></td></tr><tr><td><p><strong>v7</strong></p></td><td><p><span>December 3, 2026</span></p></td><td><p><span>Introduced hierarchical locations table with self-referencing foreign keys and normalized item_locations junction table. Added items.location_id, items.total_quantity, contacts.email, and contacts.is_starred. Auto-migrated legacy free-text location strings into nodes (sample illustrative dataset: 12 locations, 5 schemas, 3 contacts).</span></p></td></tr><tr><td><p><strong>v8</strong></p></td><td><p><span>December 3, 2026</span></p></td><td><p><span>Added geographic coordinates: items.gps_coordinates TEXT DEFAULT '' and locations.gps_coordinates TEXT DEFAULT ''.</span></p></td></tr><tr><td><p><strong>v9</strong></p></td><td><p><span>December 9–10, 2026</span></p></td><td><p><span>Added bidirectional loan tracking: items.loan_direction TEXT DEFAULT 'OUT' to distinguish items lent outward (OUT) from borrowed third-party tools held on-premise (IN).</span></p></td></tr></table></div><h1 id="h.3lfhyy59txb6"><strong>Complete Data Dictionaries</strong></h1><h2 id="h.2627eud8ojky"><strong>1. Table: items (Transaction History Code: i)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>PRIMARY KEY AUTOINCREMENT</span></p></td><td><p><span>rid</span></p></td><td><p><span>Unique relational item identifier.</span></p></td></tr><tr><td><p><span>timestamp</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>ct</span></p></td><td><p><span>Record creation timestamp in ISO 8601 format.</span></p></td></tr><tr><td><p><span>location</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>lo</span></p></td><td><p><span>Human-readable composite location path (e.g., "Central Warehouse &gt; Aisle 2").</span></p></td></tr><tr><td><p><span>photo_path</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>pp</span></p></td><td><p><span>Relative or absolute path to primary captured image file.</span></p></td></tr><tr><td><p><span>description</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>ds</span></p></td><td><p><span>Comprehensive catalog narrative and technical specifications.</span></p></td></tr><tr><td><p><span>status</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT 'STORED'</span></p></td><td><p><span>st</span></p></td><td><p><span>Lifecycle status: 'STORED', 'ON_LOAN', or 'SOLD'.</span></p></td></tr><tr><td><p><span>loan_direction</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT 'OUT'</span></p></td><td><p><span>ld</span></p></td><td><p><span>Lending orientation: 'OUT' (owner lent out) or 'IN' (borrowed by user).</span></p></td></tr><tr><td><p><span>item_type</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT 'GENERAL'</span></p></td><td><p><span>ty</span></p></td><td><p><span>Foreign schema key referencing product_schemas.type_name.</span></p></td></tr><tr><td><p><span>price</span></p></td><td><p><span>REAL</span></p></td><td><p><span>NOT NULL DEFAULT 0.0</span></p></td><td><p><span>pr</span></p></td><td><p><span>Estimated replacement value or historical purchase price in USD.</span></p></td></tr><tr><td><p><span>metadata</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT '{}'</span></p></td><td><p><span>md</span></p></td><td><p><span>Encoded JSON string storing dynamic schema-specific key-value pairs.</span></p></td></tr><tr><td><p><span>ad_copy</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>ad</span></p></td><td><p><span>AI-generated marketplace advertising copy.</span></p></td></tr><tr><td><p><span>short_description</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>sd</span></p></td><td><p><span>Single-sentence summary for compact visual list cards.</span></p></td></tr><tr><td><p><span>loaned_to_contact_id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>DEFAULT NULL</span></p></td><td><p><span>ci</span></p></td><td><p><span>Foreign key referencing contacts.id (ON DELETE SET NULL).</span></p></td></tr><tr><td><p><span>loaned_to_name</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>cn</span></p></td><td><p><span>Denormalized snapshot of borrower/lender full name.</span></p></td></tr><tr><td><p><span>loaned_to_phone</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>cp</span></p></td><td><p><span>Denormalized snapshot of borrower/lender phone number.</span></p></td></tr><tr><td><p><span>loan_date</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>ln</span></p></td><td><p><span>Date loan originated (yyyy-MM-dd or ISO 8601).</span></p></td></tr><tr><td><p><span>return_date</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>rt</span></p></td><td><p><span>Expected return date agreed upon with contact.</span></p></td></tr><tr><td><p><span>location_id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>DEFAULT NULL</span></p></td><td><p><span>li</span></p></td><td><p><span>Foreign key referencing primary locations.id (ON DELETE SET NULL).</span></p></td></tr><tr><td><p><span>total_quantity</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>NOT NULL DEFAULT 1</span></p></td><td><p><span>tq</span></p></td><td><p><span>Sum of discrete physical units distributed across all storage nodes.</span></p></td></tr><tr><td><p><span>gps_coordinates</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL DEFAULT ''</span></p></td><td><p><span>gp</span></p></td><td><p><span>Comma-separated latitude and longitude (sample: "40.0000,-75.0000").</span></p></td></tr></table></div><h2 id="h.y7jvyy9r9e1"><strong>2. Table: item_locations (Embedded in CSV as la tuple array: [[location_id, "path", qty], ...])</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>PRIMARY KEY AUTOINCREMENT</span></p></td><td><p><span>—</span></p></td><td><p><span>Internal surrogate record key.</span></p></td></tr><tr><td><p><span>item_id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>NOT NULL, FK items(id) ON DELETE CASCADE</span></p></td><td><p><span>—</span></p></td><td><p><span>Target item receiving stock allocation.</span></p></td></tr><tr><td><p><span>location_id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>NOT NULL, FK locations(id) ON DELETE CASCADE</span></p></td><td><p><span>—</span></p></td><td><p><span>Target hierarchical location node holding inventory.</span></p></td></tr><tr><td><p><span>location_path</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>—</span></p></td><td><p><span>Materialized full path string at time of allocation write.</span></p></td></tr><tr><td><p><span>quantity</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>NOT NULL DEFAULT 1</span></p></td><td><p><span>—</span></p></td><td><p><span>Unit count stored at this specific location node.</span></p></td></tr></table></div><h2 id="h.n6w7nonqi8jr"><strong>3. Table: locations (Transaction History Code: l)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>PRIMARY KEY AUTOINCREMENT</span></p></td><td><p><span>rid</span></p></td><td><p><span>Unique location identifier.</span></p></td></tr><tr><td><p><span>name</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>nm</span></p></td><td><p><span>Specific designation of this node (e.g., "Shelf 3B").</span></p></td></tr><tr><td><p><span>parent_id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>DEFAULT NULL, FK locations(id) ON DELETE CASCADE</span></p></td><td><p><span>pi</span></p></td><td><p><span>Self-referencing pointer to immediate parent node.</span></p></td></tr><tr><td><p><span>notes</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>nt</span></p></td><td><p><span>Free-form spatial notes, access instructions, or dimensions.</span></p></td></tr><tr><td><p><span>gps_coordinates</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>gp</span></p></td><td><p><span>Fixed geographic coordinates associated with this structure.</span></p></td></tr></table></div><h2 id="h.gt5u7i1is6xz"><strong>4. Table: product_schemas (Transaction History Code: p)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>PRIMARY KEY AUTOINCREMENT</span></p></td><td><p><span>rid</span></p></td><td><p><span>Unique schema identifier.</span></p></td></tr><tr><td><p><span>type_name</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>UNIQUE NOT NULL</span></p></td><td><p><span>tn</span></p></td><td><p><span>Schema identifier matching items.item_type.</span></p></td></tr><tr><td><p><span>fields_json</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>fl</span></p></td><td><p><span>JSON array specifying custom dynamic input attributes.</span></p></td></tr></table></div><h2 id="h.y4vbl5oakou6"><strong>5. Table: contacts (Transaction History Code: c)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>id</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>PRIMARY KEY AUTOINCREMENT</span></p></td><td><p><span>rid</span></p></td><td><p><span>Unique contact identifier.</span></p></td></tr><tr><td><p><span>name</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>nm</span></p></td><td><p><span>Full legal or personal name (sample: "Elena Rivera").</span></p></td></tr><tr><td><p><span>phone</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>ph</span></p></td><td><p><span>Contact telephone number (sample: "555-0142").</span></p></td></tr><tr><td><p><span>address</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>ad</span></p></td><td><p><span>Physical street address (sample: "100 Main St, Anytown, ST 00000").</span></p></td></tr><tr><td><p><span>company</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>co</span></p></td><td><p><span>Associated organization or business entity (sample: "Rivera Supply Co.").</span></p></td></tr><tr><td><p><span>notes</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>nt</span></p></td><td><p><span>General relationship history or loan context notes.</span></p></td></tr><tr><td><p><span>government_id_path</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>gi</span></p></td><td><p><span>Storage path to photo of government ID or driver's license.</span></p></td></tr><tr><td><p><span>tax_id_path</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>ti</span></p></td><td><p><span>Storage path to tax exempt certificate or documentation.</span></p></td></tr><tr><td><p><span>email</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>DEFAULT ''</span></p></td><td><p><span>em</span></p></td><td><p><span>Primary email address (sample: "elena.rivera@example.com").</span></p></td></tr><tr><td><p><span>is_starred</span></p></td><td><p><span>INTEGER</span></p></td><td><p><span>NOT NULL DEFAULT 0</span></p></td><td><p><span>sr</span></p></td><td><p><span>Boolean flag (1 = true, 0 = false) indicating VIP status.</span></p></td></tr></table></div><h2 id="h.kit0cwakpzb5"><strong>6. Table: app_settings (Transaction History Code: s)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Column Name</strong></p></td><td><p><strong>SQLite Data Type</strong></p></td><td><p><strong>Default / Constraints</strong></p></td><td><p><strong>CSV Code</strong></p></td><td><p><strong>Operational Purpose &amp; Semantic Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>key</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>PRIMARY KEY NOT NULL</span></p></td><td><p><span>rid</span></p></td><td><p><span>Setting configuration parameter key name.</span></p></td></tr><tr><td><p><span>value</span></p></td><td><p><span>TEXT</span></p></td><td><p><span>NOT NULL</span></p></td><td><p><span>v</span></p></td><td><p><span>Serialized string configuration value.</span></p></td></tr></table></div><h2 id="h.y425ib2g3572"><strong>Sample app_settings System Keys (Fictitious Values)</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Configuration Setting Key</strong></p></td><td><p><strong>Data Type Format</strong></p></td><td><p><strong>Sample Public Value</strong></p></td><td><p><strong>Operational Purpose &amp; Behavior</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>user_phone</span></p></td><td><p><span>String</span></p></td><td><p><span>"5550100"</span></p></td><td><p><span>Device owner phone number; used to autofill loan agreements.</span></p></td></tr><tr><td><p><span>salutation_prefix</span></p></td><td><p><span>String</span></p></td><td><p><span>"Ms."</span></p></td><td><p><span>Formal prefix injected into AI Butler system prompts.</span></p></td></tr><tr><td><p><span>salutation_prefix_enabled</span></p></td><td><p><span>Boolean String</span></p></td><td><p><span>"true" / "false"</span></p></td><td><p><span>Toggles injection of salutation prefix.</span></p></td></tr><tr><td><p><span>salutation_name</span></p></td><td><p><span>String</span></p></td><td><p><span>"Carter"</span></p></td><td><p><span>Preferred family or given name for Butler address.</span></p></td></tr><tr><td><p><span>salutation_name_enabled</span></p></td><td><p><span>Boolean String</span></p></td><td><p><span>"true" / "false"</span></p></td><td><p><span>Toggles injection of salutation name.</span></p></td></tr><tr><td><p><span>salutation_suffix</span></p></td><td><p><span>String</span></p></td><td><p><span>"Jr."</span></p></td><td><p><span>Postnominal suffix injected into Butler responses.</span></p></td></tr><tr><td><p><span>salutation_suffix_enabled</span></p></td><td><p><span>Boolean String</span></p></td><td><p><span>"true" / "false"</span></p></td><td><p><span>Toggles injection of salutation suffix.</span></p></td></tr></table></div><h1 id="h.nt4jloghadtq"><strong>Complete Schema v9 Initialization DDL</strong></h1><p><span></span><span class="mono-inline">PRAGMA foreign_keys = ON;</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS product_schemas (</span></p><p><span class="mono-inline">    id INTEGER PRIMARY KEY AUTOINCREMENT,</span></p><p><span class="mono-inline">    type_name TEXT UNIQUE NOT NULL,</span></p><p><span class="mono-inline">    fields_json TEXT NOT NULL</span></p><p><span class="mono-inline">);</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS contacts (</span></p><p><span class="mono-inline">    id INTEGER PRIMARY KEY AUTOINCREMENT,</span></p><p><span class="mono-inline">    name TEXT NOT NULL,</span></p><p><span class="mono-inline">    phone TEXT NOT NULL,</span></p><p><span class="mono-inline">    address TEXT DEFAULT '',</span></p><p><span class="mono-inline">    company TEXT DEFAULT '',</span></p><p><span class="mono-inline">    notes TEXT DEFAULT '',</span></p><p><span class="mono-inline">    government_id_path TEXT DEFAULT '',</span></p><p><span class="mono-inline">    tax_id_path TEXT DEFAULT '',</span></p><p><span class="mono-inline">    email TEXT DEFAULT '',</span></p><p><span class="mono-inline">    is_starred INTEGER NOT NULL DEFAULT 0</span></p><p><span class="mono-inline">);</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS locations (</span></p><p><span class="mono-inline">    id INTEGER PRIMARY KEY AUTOINCREMENT,</span></p><p><span class="mono-inline">    name TEXT NOT NULL,</span></p><p><span class="mono-inline">    parent_id INTEGER DEFAULT NULL,</span></p><p><span class="mono-inline">    notes TEXT DEFAULT '',</span></p><p><span class="mono-inline">    gps_coordinates TEXT DEFAULT '',</span></p><p><span class="mono-inline">    FOREIGN KEY(parent_id) REFERENCES locations(id) ON DELETE CASCADE</span></p><p><span class="mono-inline">);</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS items (</span></p><p><span class="mono-inline">    id INTEGER PRIMARY KEY AUTOINCREMENT,</span></p><p><span class="mono-inline">    timestamp TEXT NOT NULL,</span></p><p><span class="mono-inline">    location TEXT NOT NULL DEFAULT '',</span></p><p><span class="mono-inline">    photo_path TEXT NOT NULL DEFAULT '',</span></p><p><span class="mono-inline">    description TEXT NOT NULL DEFAULT '',</span></p><p><span class="mono-inline">    status TEXT NOT NULL DEFAULT 'STORED',</span></p><p><span class="mono-inline">    loan_direction TEXT NOT NULL DEFAULT 'OUT',</span></p><p><span class="mono-inline">    item_type TEXT NOT NULL DEFAULT 'GENERAL',</span></p><p><span class="mono-inline">    price REAL NOT NULL DEFAULT 0.0,</span></p><p><span class="mono-inline">    metadata TEXT NOT NULL DEFAULT '{}',</span></p><p><span class="mono-inline">    ad_copy TEXT DEFAULT '',</span></p><p><span class="mono-inline">    short_description TEXT DEFAULT '',</span></p><p><span class="mono-inline">    loaned_to_contact_id INTEGER DEFAULT NULL,</span></p><p><span class="mono-inline">    loaned_to_name TEXT DEFAULT '',</span></p><p><span class="mono-inline">    loaned_to_phone TEXT DEFAULT '',</span></p><p><span class="mono-inline">    loan_date TEXT DEFAULT '',</span></p><p><span class="mono-inline">    return_date TEXT DEFAULT '',</span></p><p><span class="mono-inline">    location_id INTEGER DEFAULT NULL,</span></p><p><span class="mono-inline">    total_quantity INTEGER NOT NULL DEFAULT 1,</span></p><p><span class="mono-inline">    gps_coordinates TEXT NOT NULL DEFAULT '',</span></p><p><span class="mono-inline">    FOREIGN KEY(loaned_to_contact_id) REFERENCES contacts(id) ON DELETE SET NULL,</span></p><p><span class="mono-inline">    FOREIGN KEY(location_id) REFERENCES locations(id) ON DELETE SET NULL</span></p><p><span class="mono-inline">);</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS item_locations (</span></p><p><span class="mono-inline">    id INTEGER PRIMARY KEY AUTOINCREMENT,</span></p><p><span class="mono-inline">    item_id INTEGER NOT NULL,</span></p><p><span class="mono-inline">    location_id INTEGER NOT NULL,</span></p><p><span class="mono-inline">    location_path TEXT NOT NULL,</span></p><p><span class="mono-inline">    quantity INTEGER NOT NULL DEFAULT 1,</span></p><p><span class="mono-inline">    FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE,</span></p><p><span class="mono-inline">    FOREIGN KEY(location_id) REFERENCES locations(id) ON DELETE CASCADE</span></p><p><span class="mono-inline">);</span></p><p><span class="mono-inline">CREATE TABLE IF NOT EXISTS app_settings (</span></p><p><span class="mono-inline">    key TEXT PRIMARY KEY NOT NULL,</span></p><p><span class="mono-inline">    value TEXT NOT NULL</span></p><p><span class="mono-inline">);</span></p><h1 id="h.lfik34m1i7lk"><span></span><strong>Key DatabaseHelper Methods &amp; Safety Rails</strong></h1><ul><li><strong>Allocation Synchronization (_normalizeAllocations &amp; _summarizeAllocations):</strong><span> Ensures absolute mathematical parity between items.total_quantity, items.location, and the discrete rows in item_locations. _summarizeAllocations builds a consolidated semicolon-delimited location summary string for high-speed listing queries without requiring relational joins on every frame render.</span></li><li><strong>Defensive Schema Upgrades (_ensureAllColumns, _ensureLocationsTable, _ensureItemLocationsTable, _ensureContactColumns):</strong><span> Performs runtime PRAGMA table_info queries against tables prior to mutations to safely alter older SQLite files without data loss.</span></li><li><strong>Atomic Quick-Sale Safety Rails (quickSellItem &amp; _executeSafeSale):</strong><span> Executes three strict logical guards before writing a 'SOLD' status:</span></li></ul><ol start="1"><li><em>Already Sold Guard:</em><span> Rejects operations if the record already possesses status == 'SOLD'.</span></li><li><em>Borrowed Property Guard:</em><span> Rejects operations if loan_direction == 'IN', preventing accidental sale of tools or equipment owned by third parties.</span></li><li><em>Multi-Quantity Guard:</em><span> Rejects bulk quick-sale if total_quantity &gt; 1, forcing the user into the manual allocation sheet to preserve stock accounting.</span></li></ol><ul><li><strong>Database Maintenance &amp; Checkpointing (checkpointWal &amp; closeDatabase):</strong><span> Executes PRAGMA wal_checkpoint(TRUNCATE) during manual backups, application lifecycle pause, and before database shutdown. This flushes all WAL frames back into the main .db file and truncates the WAL file to 0 bytes.</span></li></ul><h2 class="doc-section-title" id="section-3-append-only-transaction-history-csv-log-disaster-r">Section 3: Append-Only Transaction History CSV Log (Disaster Recovery &amp; Audit)</h2><h1 id="h.38483bjp1hvl"><strong>Implementation &amp; Storage Architecture</strong></h1><p><span>The transaction history engine is implemented in TransactionHistoryService (lib/services/transaction_history_service.dart). It writes an immutable, append-only audit stream that captures all state changes across every table.</span></p><ul><li><strong>Android Path:</strong><span> /sdcard/projects/stuffatory/history/stuffatory_transaction_history.txt (requires MANAGE_EXTERNAL_STORAGE).</span></li><li><strong>iOS Sandbox Fallback:</strong><span> </span><span class="mono-inline">&lt;getApplicationDocumentsDirectory()&gt;/Stuffatory/history/stuffatory_transaction_history.txt</span><span>.</span></li><li><strong>Git Isolation:</strong><span> The entire history/ directory is excluded from version control via .gitignore to avoid bloating source repositories with localized runtime churn.</span></li></ul><h1 id="h.q83f5fmsmhnm"><strong>RFC-4180 7-Field Header Specification</strong></h1><p><span></span><span class="mono-inline">seq,ts,op,tbl,rid,src,diff</span></p><h1 id="h.6sgsqbj2ql48"><span></span><strong>Durability Model &amp; Concurrency Guarantees</strong></h1><ul><li><strong>Monotonic Sequence (seq):</strong><span> A strictly increasing 64-bit integer initialized at startup by scanning the final line of the transaction file.</span></li><li><strong>Compact UTC Timestamp (ts):</strong><span> Exactly 12 ASCII numeric characters formatted as yyMMddHHmmss representing UTC wall-clock time.</span></li><li><strong>Async Serialized FIFO Queue:</strong><span> Mutations are appended to an in-memory queue and processed sequentially. Writes open the file in append mode and issue a flush: true system call on every record to force data down to physical flash storage.</span></li><li><strong>Fail-Safe Isolation:</strong><span> If transaction logging encounters a filesystem error or permission denial, the exception is caught and suppressed. Relational database writes within SQLite are never blocked by logging failures.</span></li><li><strong>Baseline Self-Healing (ensureBaselineFromDb):</strong><span> If stuffatory_transaction_history.txt is missing, empty, or unreadable, the service scans the active SQLite database and writes out full baseline inserts using source code 0.</span></li></ul><h1 id="h.6wbb80n904ym"><strong>CSV Field Code Dictionary</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Code Category</strong></p></td><td><p><strong>Token</strong></p></td><td><p><strong>Literal Representation &amp; Operational Meaning</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Operation (op)</strong></p></td><td><p><span>I</span></p></td><td><p><strong>Insert:</strong><span> New record created within the target table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>U</span></p></td><td><p><strong>Update:</strong><span> Existing record modified; diff contains altered fields and new values.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>D</span></p></td><td><p><strong>Delete:</strong><span> Record removed from the relational schema.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>K</span></p></td><td><p><strong>Checkpoint:</strong><span> Maintenance event; captures database backups and schema migrations.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>R</span></p></td><td><p><strong>Rollback / Rewind:</strong><span> Denotes a manual rollback boundary.</span></p></td></tr><tr><td><p><strong>Table (tbl)</strong></p></td><td><p><span>i</span></p></td><td><p><span>items table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>l</span></p></td><td><p><span>locations table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>p</span></p></td><td><p><span>product_schemas table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>c</span></p></td><td><p><span>contacts table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>s</span></p></td><td><p><span>app_settings table.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>db</span></p></td><td><p><span>Database-wide lifecycle event (used with op == 'K').</span></p></td></tr><tr><td><p><strong>Source (src)</strong></p></td><td><p><span>m</span></p></td><td><p><strong>Manual UI:</strong><span> User interaction via forms, buttons, or dialogs.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>b</span></p></td><td><p><strong>AI Butler:</strong><span> Modification parsed and applied from Gemini Butler conversation.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>q</span></p></td><td><p><strong>Quick-Sell Action:</strong><span> Executed via list card one-tap sale button.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>u</span></p></td><td><p><strong>Inline Card / Utilities:</strong><span> Status toggles executed on item detail cards or lending sheets.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>y</span></p></td><td><p><strong>System Migration:</strong><span> Schema upgrade routines and foreign key cascades.</span></p></td></tr><tr><td><p><span></span></p></td><td><p><span>0</span></p></td><td><p><strong>Initial Baseline:</strong><span> Full database state export during log initialization.</span></p></td></tr></table></div><h1 id="h.5c988cxt0rgj"><strong>Sample RFC-4180 Log Output (Fictitious Demonstration Data)</strong></h1><p><span></span><span class="mono-inline">seq,ts,op,tbl,rid,src,diff</span></p><p><span class="mono-inline">1,261221083000,I,i,1,0,"{""ds"":""Countertop Microwave Oven 1000W"",""st"":""STORED"",""ld"":""OUT"",""ty"":""APPLIANCE"",""pr"":45.0,""tq"":1,""lo"":""Oakridge Depot &gt; Shelf 2B"",""li"":4,""gp"":""40.0000,-75.0000""}"</span></p><p><span class="mono-inline">2,261221083512,U,i,1,m,"{""pr"":39.99,""d"":{""pr"":45.0}}"</span></p><p><span class="mono-inline">3,261221084022,U,i,1,q,"{""st"":""SOLD"",""d"":{""st"":""STORED""}}"</span></p><p><span class="mono-inline">4,261221084530,U,i,12,m,"{""tq"":60,""la"":[[2,""Oakridge Depot"",40],[5,""Retail Annex &gt; Aisle 1 &gt; Shelf 1A"",12],[9,""Supply Room &gt; Aisle 3 &gt; Shelf 3B"",8]],""lo"":""Oakridge Depot (40); Retail Annex &gt; Aisle 1 &gt; Shelf 1A (12); Supply Room &gt; Aisle 3 &gt; Shelf 3B (8)""}"</span></p><p><span class="mono-inline">5,261221085004,D,i,1,m,"{""ds"":""Countertop Microwave Oven 1000W""}"</span></p><p><span class="mono-inline">6,261221090000,K,db,0,m,"{""action"":""backup_created"",""filename"":""Stuffatory_Backup_20261221_090000.db""}"</span></p><h1 id="h.51xljy5ktwf"><span></span><strong>Database Reconstruction Procedure</strong></h1><p><span>In the event of physical database corruption or hardware replacement, stuffatory_master.db can be completely reconstructed from stuffatory_transaction_history.txt:</span></p><ol start="1"><li><strong>Initialize Clean Schema:</strong><span> Execute the complete Schema v9 DDL on a newly created SQLite database file.</span></li><li><strong>Sequential Replay:</strong><span> Read the log chronologically from seq = 1. For I (Insert) operations, populate columns using the field codes. For U (Update) operations, apply modified values to the record identified by rid. For D (Delete) operations, remove the row with primary key rid.</span></li><li><strong>Multi-Location Rebuilding:</strong><span> When an item record contains an la key in its diff, wipe existing item_locations rows for that item_id and insert fresh allocation rows directly from the decoded tuple list [[location_id, "path", qty], ...]. Ignore the audit-only previous value map "d".</span></li><li><strong>Media Path Resolution:</strong><span> Ensure relative media paths (e.g., photos or ID captures) are prefixed with /storage/emulated/0/Documents/Stuffatory/attachments/ on Android or </span><span class="mono-inline">&lt;Application Documents&gt;/Stuffatory/attachments/</span><span> on iOS.</span></li></ol><h2 class="doc-section-title" id="section-4-complete-project-repository-structure-all-files-fo">Section 4: Complete Project Repository Structure — All Files &amp; Folder Paths</h2><p><span></span><span class="mono-inline">/sdcard/projects/stuffatory/</span></p><p><span class="mono-inline">├── .git/</span></p><p><span class="mono-inline">├── .gitignore</span></p><p><span class="mono-inline">├── .metadata</span></p><p><span class="mono-inline">├── analysis_options.yaml</span></p><p><span class="mono-inline">├── codemagic.yaml</span></p><p><span class="mono-inline">├── pubspec.yaml</span></p><p><span class="mono-inline">├── pubspec.lock</span></p><p><span class="mono-inline">├── history/</span></p><p><span class="mono-inline">│   └── stuffatory_transaction_history.txt</span></p><p><span class="mono-inline">├── scripts/</span></p><p><span class="mono-inline">│   └── patch_stuffatory_tx_history.py</span></p><p><span class="mono-inline">├── lib/</span></p><p><span class="mono-inline">│   ├── main.dart</span></p><p><span class="mono-inline">│   ├── models/</span></p><p><span class="mono-inline">│   │   ├── butler_task.dart</span></p><p><span class="mono-inline">│   │   └── stuffatory_models.dart</span></p><p><span class="mono-inline">│   ├── screens/</span></p><p><span class="mono-inline">│   │   ├── butler_utilities_screen.dart</span></p><p><span class="mono-inline">│   │   ├── capture_screen.dart</span></p><p><span class="mono-inline">│   │   └── lookup_screen.dart</span></p><p><span class="mono-inline">│   ├── services/</span></p><p><span class="mono-inline">│   │   ├── database_helper.dart</span></p><p><span class="mono-inline">│   │   ├── gemini_butler_service.dart</span></p><p><span class="mono-inline">│   │   ├── location_gps_service.dart</span></p><p><span class="mono-inline">│   │   ├── storage_service.dart</span></p><p><span class="mono-inline">│   │   └── transaction_history_service.dart</span></p><p><span class="mono-inline">│   └── widgets/</span></p><p><span class="mono-inline">│       ├── item_detail_sheet.dart</span></p><p><span class="mono-inline">│       ├── loan_reminder_card.dart</span></p><p><span class="mono-inline">│       └── location_picker_card.dart</span></p><p><span class="mono-inline">├── android/</span></p><p><span class="mono-inline">│   ├── gradle.properties</span></p><p><span class="mono-inline">│   └── app/</span></p><p><span class="mono-inline">│       └── src/</span></p><p><span class="mono-inline">│           └── main/</span></p><p><span class="mono-inline">│               └── AndroidManifest.xml</span></p><p><span class="mono-inline">└── ios/</span></p><p><span class="mono-inline">    ├── Podfile</span></p><p><span class="mono-inline">    ├── Runner/</span></p><p><span class="mono-inline">    │   ├── AppDelegate.swift</span></p><p><span class="mono-inline">    │   ├── Info.plist</span></p><p><span class="mono-inline">    │   └── SceneDelegate.swift</span></p><p><span class="mono-inline">    ├── Runner.xcodeproj/</span></p><p><span class="mono-inline">    │   └── project.pbxproj</span></p><p><span class="mono-inline">    └── Runner.xcworkspace/</span></p><h1 id="h.njmtjbtk9250"><span></span><strong>Complete Source File Purpose Matrix</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Exact File Path</strong></p></td><td><p><strong>Primary Architectural Responsibility &amp; Core Logic</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>analysis_options.yaml</span></p></td><td><p><span>Static analysis rules, lint overrides, and Dart language quality configurations.</span></p></td></tr><tr><td><p><span>codemagic.yaml</span></p></td><td><p><span>Cloud CI/CD configuration defining pipeline workflows for unsigned iOS verification and TestFlight releases.</span></p></td></tr><tr><td><p><span>pubspec.yaml</span></p></td><td><p><span>Project metadata, build version definitions (1.0.0+1), dependencies, and asset declarations.</span></p></td></tr><tr><td><p><span>pubspec.lock</span></p></td><td><p><span>Pinned dependency lockfile recording resolved package hashes.</span></p></td></tr><tr><td><p><span>scripts/patch_stuffatory_tx_history.py</span></p></td><td><p><span>Backup-first automated patching script for applying AST-safe updates to repository source files.</span></p></td></tr><tr><td><p><span>lib/main.dart</span></p></td><td><p><span>Application bootstrap, Material 3 theme definitions, top-level navigation shell, and IndexedStack coordinator.</span></p></td></tr><tr><td><p><span>lib/models/butler_task.dart</span></p></td><td><p><span>Cross-tab data transfer objects (ButlerDetailsRequest, ButlerDetailsResult, ButlerItemFocusRequest).</span></p></td></tr><tr><td><p><span>lib/models/stuffatory_models.dart</span></p></td><td><p><span>Core data model definitions: Item, Contact, ProductSchema, LocationNode, and ItemLocationAllocation.</span></p></td></tr><tr><td><p><span>lib/screens/butler_utilities_screen.dart</span></p></td><td><p><span>Tab 3: Gemini Butler conversational interface, database backup/restore UI, and bulk system utilities.</span></p></td></tr><tr><td><p><span>lib/screens/capture_screen.dart</span></p></td><td><p><span>Tab 1: Rapid item inventory capture, camera/gallery intake, dynamic schema generation, and barcode entry.</span></p></td></tr><tr><td><p><span>lib/screens/lookup_screen.dart</span></p></td><td><p><span>Tab 2: Full inventory catalog, search queries, multi-filter selectors, and item detail presentation.</span></p></td></tr><tr><td><p><span>lib/services/database_helper.dart</span></p></td><td><p><span>SQLite database singleton: schema creation, defensive migrations, allocation arithmetic, and CRUD operations.</span></p></td></tr><tr><td><p><span>lib/services/gemini_butler_service.dart</span></p></td><td><p><span>Direct REST client for Google Gemini Developer API: system prompt construction, task execution, and response parsing.</span></p></td></tr><tr><td><p><span>lib/services/location_gps_service.dart</span></p></td><td><p><span>Hardware GPS client: coordinates acquisition, permission verification, and inherited location coordinates caching.</span></p></td></tr><tr><td><p><span>lib/services/storage_service.dart</span></p></td><td><p><span>External storage manager: directory creation, backup archive compression, and permission coordination.</span></p></td></tr><tr><td><p><span>lib/services/transaction_history_service.dart</span></p></td><td><p><span>Append-only disaster recovery logger: FIFO queue serialization, RFC-4180 formatting, and baseline exports.</span></p></td></tr><tr><td><p><span>lib/widgets/item_detail_sheet.dart</span></p></td><td><p><span>Modal bottom sheet: comprehensive item detail editing, loan status management, and allocation adjustments.</span></p></td></tr><tr><td><p><span>lib/widgets/loan_reminder_card.dart</span></p></td><td><p><span>Interactive loan card: overdue item alerts, borrower contact cards, and one-tap return processing.</span></p></td></tr><tr><td><p><span>lib/widgets/location_picker_card.dart</span></p></td><td><p><span>Tree-view location selector: multi-level hierarchical node browsing and real-time path assembly.</span></p></td></tr><tr><td><p><span>android/gradle.properties</span></p></td><td><p><span>Gradle daemon parameters, JVM memory allocations, and AndroidX compatibility flags.</span></p></td></tr><tr><td><p><span>android/app/src/main/AndroidManifest.xml</span></p></td><td><p><span>Android application manifest: hardware features, activity configurations, and permissions.</span></p></td></tr><tr><td><p><span>ios/Podfile</span></p></td><td><p><span>CocoaPods dependency specifications, deployment targets, and post-install build configurations.</span></p></td></tr><tr><td><p><span>ios/Runner/AppDelegate.swift</span></p></td><td><p><span>iOS application delegate: lifecycle management and Flutter engine plugin registration.</span></p></td></tr><tr><td><p><span>ios/Runner/Info.plist</span></p></td><td><p><span>iOS property list: permissions usage strings, hardware declarations, and bundle metadata.</span></p></td></tr><tr><td><p><span>ios/Runner/SceneDelegate.swift</span></p></td><td><p><span>Modern iOS window scene lifecycle coordinator for multi-window and background transitions.</span></p></td></tr><tr><td><p><span>ios/Runner.xcodeproj/project.pbxproj</span></p></td><td><p><span>Xcode project configuration: build targets, code signing identities, and build phases.</span></p></td></tr></table></div><h2 class="doc-section-title" id="section-5-host-build-cache-staging-runtime-proot-container-f">Section 5: Host, Build Cache, Staging, Runtime &amp; PRoot Container Folder Map</h2><h1 id="h.uyrtluhz3l64"><strong>Complete System Isolation Map</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>Filesystem Location / Path</strong></p></td><td><p><strong>Environment Context</strong></p></td><td><p><strong>Operational Role &amp; Filesystem Constraints</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>/sdcard/projects/stuffatory/</span></p></td><td><p><span>Android Shared Storage</span></p></td><td><p><strong>Editable Source of Truth:</strong><span> Primary workspace edited by the developer. Backed by physical flash storage. Requires git config --global --add safe.directory due to FAT32/fuse permission limitations.</span></p></td></tr><tr><td><p><span>~/projects/stuffatory/ (/root/projects/stuffatory/)</span></p></td><td><p><span>Ubuntu PRoot Container</span></p></td><td><p><strong>Linux Build Cache:</strong><span> Target of rsync from shared storage. Compilation and flutter build run here to prevent Android shared storage lock contention.</span></p></td></tr><tr><td><p><span>/root/stuffatory/ &amp; /root/build_cache/</span></p></td><td><p><span>Ubuntu PRoot Container</span></p></td><td><p><strong>Sibling Toolchain Workspaces:</strong><span> Legacy build paths and scratch directories used for testing dependency compilations.</span></p></td></tr><tr><td><p><span>~/build_stage/stuffatory/</span></p></td><td><p><span>Ubuntu PRoot Container</span></p></td><td><p><strong>iOS Staging Tree:</strong><span> Workspace for scrubbing platform-specific files before pushing commits to Codemagic cloud runners.</span></p></td></tr><tr><td><p><span>$HOME/.local/share/proot-distro/installed-rootfs/ubuntu/</span></p></td><td><p><span>Termux Host Environment</span></p></td><td><p><strong>PRoot Rootfs Path:</strong><span> Migrated rootfs storage location (moved from legacy $PREFIX/var/lib/proot-distro/installed-rootfs/ in proot-distro 5.10+). Total footprint: ~21.5 GB (~3.5 GB in /usr, ~18 GB in /root).</span></p></td></tr><tr><td><p><span>/root/flutter/, /root/android-sdk/, /etc/java-17-openjdk/, /root/.android/</span></p></td><td><p><span>Ubuntu PRoot Container</span></p></td><td><p><strong>Core Developer Toolchains:</strong><span> Flutter 3.50.0 Linux ARM64 SDK, Android SDK 36.0.0, OpenJDK 17.0.12, and persistent debug keystores (debug.keystore).</span></p></td></tr><tr><td><p><span>System Binaries &amp; Compilers</span></p></td><td><p><span>Ubuntu PRoot Container</span></p></td><td><p><span>Python 3.14, LLVM 21, Clang, GCC, CMake 4.2, Cargo/Rust, Perl, Valgrind, Openbox, X11, Xwayland, GTK 2/3, D-Bus, IBus, Mesa, and Vulkan/EGL.</span></p></td></tr><tr><td><p><span>/storage/emulated/0/Documents/Stuffatory/</span></p></td><td><p><span>Android Runtime</span></p></td><td><p><strong>App Documents Root:</strong><span> Production runtime folder housing stuffatory_master.db, backups, and media attachments.</span></p></td></tr><tr><td><p><span>.../Stuffatory/attachments/</span></p></td><td><p><span>Android / iOS Documents</span></p></td><td><p><strong>Binary Attachments:</strong><span> Media repository naming images as </span><span class="mono-inline">&lt;id&gt;_&lt;Name&gt;_&lt;docType&gt;_&lt;yyyyMMdd&gt;.&lt;ext&gt;</span><span>.</span></p></td></tr><tr><td><p><span>.../Stuffatory/backups/</span></p></td><td><p><span>Android / iOS Documents</span></p></td><td><p><strong>Relational Backups:</strong><span> Export directory for manual and automated SQLite snapshots.</span></p></td></tr><tr><td><p><span>/sdcard/Download/stuffatory-debug.apk</span></p></td><td><p><span>Android Shared Storage</span></p></td><td><p><strong>Target Output Binary:</strong><span> Destination for compiled debug builds, directly installable via system package installers.</span></p></td></tr><tr><td><p><span class="mono-inline">&lt;App Documents&gt;/Stuffatory/</span></p></td><td><p><span>iOS App Sandbox</span></p></td><td><p><strong>iOS Local Storage:</strong><span> Isolated application sandbox containing SQLite databases, logs, and attachments on Apple devices.</span></p></td></tr><tr><td><p><span>/tmp/stuffatory_backup_*</span></p></td><td><p><span>Ubuntu PRoot / Termux</span></p></td><td><p><strong>Safety Snapshots:</strong><span> Automated file backups generated by scripts/patch_stuffatory_tx_history.py prior to AST manipulation.</span></p></td></tr></table></div><h1 id="h.z5yu98o1leoh"><strong>PRoot Container Backup Architecture &amp; Strategy Matrix</strong></h1><p><span>Backups must always be executed from the primary Termux host shell (~ $), never from inside the Ubuntu PRoot container (root@localhost). Backups produce two distinct archives:</span></p><ol start="1"><li><span>ubuntu-proot-backup.tar.gz: Created via proot-distro backup ubuntu --output </span><span class="mono-inline">&lt;path&gt;</span><span>, preserving POSIX file ownership and hardlink metadata via /.l2s link2symlink maps.</span></li><li><span>termux-host-backup.tar.gz: Created via standard tar -czvf covering $PREFIX and $HOME while explicitly excluding */proot-distro/installed-rootfs/* to avoid recursive duplication.</span></li></ol><h2 id="h.ia3h28h59x0r"><strong>Container Backup Strategy Comparison</strong></h2><div class="table-wrap"><table><thead><tr><td><p><strong>Backup Strategy</strong></p></td><td><p><strong>Target Exclusions</strong></p></td><td><p><strong>Resulting Archive Size</strong></p></td><td><p><strong>Recovery Characteristics</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Strategy 1: Full Unfiltered</strong></p></td><td><p><span>None (captures all toolchains, caches, and containers)</span></p></td><td><p><span>~9.0 – 11.0 GB</span></p></td><td><p><span>Immediate offline recovery; zero internet access required to recompile after restoration.</span></p></td></tr><tr><td><p><strong>Strategy 2A: Gradle &amp; Cache Exclusions</strong></p></td><td><p><span>Excludes .gradle/caches, build_cache, and temporary files via TAR_OPTIONS</span></p></td><td><p><span>~5.0 – 7.0 GB</span></p></td><td><p><span>Fast restoration; requires network access on first build to re-download Gradle dependencies.</span></p></td></tr><tr><td><p><strong>Strategy 2B: Extended Exclusions</strong></p></td><td><p><span>Excludes Gradle caches, .cache, /tmp, and intermediate build directories</span></p></td><td><p><span>~4.0 – 6.0 GB</span></p></td><td><p><span>Compact archive size; requires dependency re-downloads during the initial compilation pass.</span></p></td></tr><tr><td><p><strong>Strategy 3A: Safe Cleanup</strong></p></td><td><p><span>Purges intermediate build outputs (flutter clean) while retaining core toolchains</span></p></td><td><p><span>~6.0 – 8.0 GB</span></p></td><td><p><span>Clean workspace state; fully offline-ready for SDKs and core libraries.</span></p></td></tr><tr><td><p><strong>Strategy 3B: Deep Cleanup</strong></p></td><td><p><span>Purges all rebuildable toolchain artifacts and caches</span></p></td><td><p><span>~4.0 – 6.0 GB</span></p></td><td><p><span>Minimum footprint; requires full toolchain cache rebuild upon restoration.</span></p></td></tr></table></div><p><em>Safety Rails:</em><span> Never delete /root/flutter or /root/android-sdk. Preserve /root/.android/debug.keystore across backups so updated debug builds can be installed over existing device installations without signature mismatch errors.</span></p><p><span>The automated maintenance script ~/backup-dev-env.sh provides CLI flags (--full, --exclude-max, --clean-safe, --clean-deep, and default --exclude-caches), acquires Termux wake-locks, verifies archive integrity via gzip -t, exports package receipts (termux-packages.txt, ubuntu-packages.txt, flutter-version.txt, flutter-doctor.txt), and generates checksum manifests (SHA256SUMS.txt).</span></p><h2 class="doc-section-title" id="section-6-shell-scripts-developer-automation-pipeline">Section 6: Shell Scripts &amp; Developer Automation Pipeline</h2><h1 id="h.3z48jbgvnzey"><strong>Script: ~/ubu.sh (Termux Host Environment)</strong></h1><p><span>#!/data/data/com.termux/files/usr/bin/bash<br>termux-wake-lock<br>proot-distro login ubuntu --shared-tmp --bind /storage/emulated/0:/sdcard</span></p><h1 id="h.cy484vwcpl4a"><strong>Script: ~/makestuff.sh (Ubuntu PRoot Container)</strong></h1><p><span></span><span class="mono-inline">#!/bin/bash</span></p><p><span class="mono-inline">set -e</span></p><p><span class="mono-inline">SOURCE_DIR="/sdcard/projects/stuffatory"</span></p><p><span class="mono-inline">BUILD_DIR="$HOME/projects/stuffatory"</span></p><p><span class="mono-inline">OUTPUT_APK="/sdcard/Download/stuffatory-debug.apk"</span></p><p><span class="mono-inline">echo "=== Syncing source files from shared storage to Linux build tree ==="</span></p><p><span class="mono-inline">mkdir -p "$BUILD_DIR"</span></p><p><span class="mono-inline">rsync -rt --delete \</span></p><p><span class="mono-inline">  --exclude='.git' \</span></p><p><span class="mono-inline">  --exclude='.dart_tool' \</span></p><p><span class="mono-inline">  --exclude='build' \</span></p><p><span class="mono-inline">  --exclude='*.apk' \</span></p><p><span class="mono-inline">  --exclude='history' \</span></p><p><span class="mono-inline">  "$SOURCE_DIR/" "$BUILD_DIR/"</span></p><p><span class="mono-inline">cd "$BUILD_DIR"</span></p><p><span class="mono-inline">echo "=== Resolving dependencies ==="</span></p><p><span class="mono-inline">flutter pub get</span></p><p><span class="mono-inline">echo "=== Compiling Android ARM64 debug APK ==="</span></p><p><span class="mono-inline">flutter build apk --debug \</span></p><p><span class="mono-inline">  --dart-define=AAPT2_FROM_MAVEN_OVERRIDE=/root/android-sdk/build-tools/36.0.0/aapt2</span></p><p><span class="mono-inline">echo "=== Deploying output binary to downloads ==="</span></p><p><span class="mono-inline">cp "$BUILD_DIR/build/app/outputs/flutter-apk/app-debug.apk" "$OUTPUT_APK"</span></p><p><span class="mono-inline">echo "Build complete: $OUTPUT_APK"</span></p><h1 id="h.3v85d82mncw3"><span></span><strong>Script: ~/all_source.sh (Ubuntu PRoot Container)</strong></h1><p><span>#!/bin/bash<br>OUTPUT_FILE="/sdcard/Documents/stuffatory/stuffatory_current_code.txt"<br>PROJECT_DIR="/sdcard/projects/stuffatory"</span></p><p><span>mkdir -p "/sdcard/Documents/stuffatory"<br>echo "=== Stuffatory Source Snapshot ===" &gt; "$OUTPUT_FILE"<br>echo "Export Date: $(date)" &gt;&gt; "$OUTPUT_FILE"<br>echo "Git Commit: $(cd "$PROJECT_DIR" &amp;&amp; git rev-parse HEAD 2&gt;/dev/null || echo 'unknown')" &gt;&gt; "$OUTPUT_FILE"<br>echo "=================================" &gt;&gt; "$OUTPUT_FILE"<br>echo "" &gt;&gt; "$OUTPUT_FILE"</span></p><p><span>cat "$PROJECT_DIR/pubspec.yaml" &gt;&gt; "$OUTPUT_FILE"<br>cat "$PROJECT_DIR/android/app/src/main/AndroidManifest.xml" &gt;&gt; "$OUTPUT_FILE"</span></p><p><span>find "$PROJECT_DIR/lib" -type f -name "*.dart" | sort | while read -r file; do<br>echo "--- FILE: $file ---" &gt;&gt; "$OUTPUT_FILE"<br>cat "$file" &gt;&gt; "$OUTPUT_FILE"<br>echo "" &gt;&gt; "$OUTPUT_FILE"<br>done</span></p><p><span>echo "Source snapshot generated at: $OUTPUT_FILE"</span></p><h1 id="h.b0dxwifmzbh1"><strong>Script: ~/copy_apk.sh (Ubuntu PRoot Container)</strong></h1><p><span></span><span class="mono-inline">#!/bin/bash</span></p><p><span class="mono-inline">cp ~/projects/stuffatory/build/app/outputs/flutter-apk/app-debug.apk \</span></p><p><span class="mono-inline">   /sdcard/projects/stuffatory/stuffatory-debug.apk</span></p><p><span class="mono-inline">echo "APK copied to project directory."</span></p><h1 id="h.h7s0tjhvwtz7"><span></span><strong>Script: ~/start_ftp.sh (Ubuntu PRoot Container)</strong></h1><p><span></span><span class="mono-inline">#!/bin/bash</span></p><p><span class="mono-inline">python3 -m pyftpdlib -p 2121 -w -d /sdcard &amp;</span></p><p><span class="mono-inline">echo "Background FTP server listening on port 2121."</span></p><h1 id="h.p32tau4z8zyw"><span></span><strong>Android APK Installation Commands</strong></h1><ul><li><strong>Loopback Wireless ADB Installation:</strong></li></ul><p><span></span><span class="mono-inline">adb pair 127.0.0.1:&lt;pairing_port&gt; &lt;pairing_code&gt;</span></p><p><span class="mono-inline">adb connect 127.0.0.1:&lt;connect_port&gt;</span></p><p><span class="mono-inline">adb install -r /sdcard/Download/stuffatory-debug.apk</span></p><p><span></span></p><ul><li><strong>Termux System Package Installer Invocation:</strong></li></ul><p><span></span><span class="mono-inline">termux-open /sdcard/Download/stuffatory-debug.apk</span></p><h1 id="h.o6leej2i5lvt"><span></span><strong>Container Pre-Backup &amp; Restore Quick Reference</strong></h1><ul><li><strong>Acquire Host Wake-Lock &amp; Execute Backup:</strong></li></ul><p><span></span><span class="mono-inline">termux-wake-lock</span></p><p><span class="mono-inline">proot-distro backup ubuntu --output /sdcard/ubuntu-proot-backup.tar.gz</span></p><p><span class="mono-inline">cd $HOME &amp;&amp; tar -czvf /sdcard/termux-host-backup.tar.gz --exclude='*/proot-distro/installed-rootfs/*' ./</span></p><p><span></span></p><ul><li><strong>Integrity Validation &amp; Checksum Verification:</strong></li></ul><p><span></span><span class="mono-inline">gzip -t /sdcard/ubuntu-proot-backup.tar.gz</span></p><p><span class="mono-inline">sha256sum /sdcard/ubuntu-proot-backup.tar.gz &gt; /sdcard/SHA256SUMS.txt</span></p><p><span class="mono-inline">sha256sum -c /sdcard/SHA256SUMS.txt</span></p><p><span></span></p><ul><li><strong>Non-Destructive Test Restore &amp; Teardown:</strong></li></ul><p><span></span><span class="mono-inline">proot-distro restore --override-alias ubuntu-test /sdcard/ubuntu-proot-backup.tar.gz</span></p><p><span class="mono-inline">proot-distro login ubuntu-test -- flutter --version</span></p><p><span class="mono-inline">proot-distro remove ubuntu-test</span></p><h2 class="doc-section-title" id="section-7-ai-butler-protocol-structured-json-contracts">Section 7: AI Butler Protocol &amp; Structured JSON Contracts</h2><p><span>The AI Butler service (GeminiButlerService) uses a structured prompting protocol that mixes freeform text responses with machine-readable operational blocks. Structured blocks are delimited by unique sentinel tokens that the UI layer parses and strips prior to rendering text bubbles or triggering speech synthesis.</span></p><h1 id="h.frx3cy74dbvs"><strong>Contract 1: ITEM_UPDATE Block</strong></h1><p><span>Used when the Butler suggests modifications to an existing inventory record (fictitious sample payload):</span></p><p><span></span><span class="mono-inline">ITEM_UPDATE_START</span></p><p><span class="mono-inline">{</span></p><p><span class="mono-inline">  "item_id": 42,</span></p><p><span class="mono-inline">  "updates": {</span></p><p><span class="mono-inline">    "price": 34.50,</span></p><p><span class="mono-inline">    "short_description": "Cleaned, tested working microwave oven.",</span></p><p><span class="mono-inline">    "status": "STORED",</span></p><p><span class="mono-inline">    "location_allocations": [</span></p><p><span class="mono-inline">      {</span></p><p><span class="mono-inline">        "location_id": 4,</span></p><p><span class="mono-inline">        "quantity": 1</span></p><p><span class="mono-inline">      }</span></p><p><span class="mono-inline">    ]</span></p><p><span class="mono-inline">  }</span></p><p><span class="mono-inline">}</span></p><p><span class="mono-inline">ITEM_UPDATE_END</span></p><h1 id="h.5tn07vyjugxj"><span></span><strong>Contract 2: ITEM_CREATE Block</strong></h1><p><span>Used when the Butler identifies an uncataloged item from conversation or camera input (fictitious sample payload):<br>ITEM_CREATE_START<br>{<br>"description": "ApexPro 20V Max Cordless Drill with 2.0Ah Battery",<br>"short_description": "ApexPro 20V Cordless Drill",<br>"item_type": "TOOLS",<br>"price": 89.00,<br>"status": "STORED",<br>"loan_direction": "OUT",<br>"total_quantity": 1,<br>"metadata": {<br>"voltage": "20V",<br>"includes_charger": true,<br>"chuck_size": "1/2 inch"<br>},<br>"location_allocations": [<br>{<br>"location_id": 12,<br>"quantity": 1<br>}<br>]<br>}<br>ITEM_CREATE_END</span></p><h1 id="h.ykvo1lqbfl4g"><strong>Contract 3: BROADCAST_DRAFT Block</strong></h1><p><span>Used when generating marketing messages or batch SMS notifications (fictitious contact IDs matching Elena Rivera, Marcus Vance, and Priya Patel):</span></p><p><span></span><span class="mono-inline">BROADCAST_DRAFT_START</span></p><p><span class="mono-inline">{</span></p><p><span class="mono-inline">  "recipient_contact_ids": [101, 102, 103],</span></p><p><span class="mono-inline">  "channel": "SMS",</span></p><p><span class="mono-inline">  "message_body": "Stuffatory Inventory Notice: ApexPro 20V Cordless Drill and Countertop Microwave Oven now marked for liquidation. Reply to claim."</span></p><p><span class="mono-inline">}</span></p><p><span class="mono-inline">BROADCAST_DRAFT_END</span></p><h1 id="h.6h6qc32ejtkl"><span></span><strong>Cross-Tab Data Transfer Objects (lib/models/butler_task.dart)</strong></h1><ul><li><strong>ButlerDetailsRequest:</strong><span> Encapsulates an item ID, description, schema type, and context payload transmitted from Tab 1 or Tab 2 to initiate a deep Butler triage session.</span></li><li><strong>ButlerDetailsResult:</strong><span> Transmits structured updates parsed from the Butler back to the caller for database persistence.</span></li><li><strong>ButlerItemFocusRequest:</strong><span> Instructs Tab 2 (LookupScreen) to navigate directly to and highlight an item record resolved by conversational context.</span></li></ul><h1 id="h.75ir5iquhxoy"><strong>System Prompting Rules &amp; Model Configuration</strong></h1><ul><li><strong>Salutation Injection:</strong><span> Dynamic user address constructed from app_settings (salutation_prefix, salutation_name, salutation_suffix). If disabled, defaults to neutral professional responses.</span></li><li><strong>Borrowed Property Protection:</strong><span> Items with status == 'ON_LOAN' and loan_direction == 'IN' represent borrowed equipment. The prompt strictly forbids offering them for sale, computing them in liquidation assets, or generating sales listings for them.</span></li><li><strong>Live Context Injection:</strong><span> Prompts are injected with compact snapshots of the database state, including the full location hierarchy, active item categories, and starred contacts.</span></li><li><strong>Model Endpoint Configuration:</strong><span> Active network requests target Google's gemini-3.5-flash-lite model for lower latency and token usage. Comments in lib/services/gemini_butler_service.dart that reference gemini-3.8-flash represent documentation drift.</span></li></ul><h2 class="doc-section-title" id="section-8-cross-platform-ios-build-cloud-cicd-codemagic">Section 8: Cross-Platform iOS Build &amp; Cloud CI/CD (Codemagic)</h2><h1 id="h.hqb91j7o5cd"><strong>Host Architecture &amp; Build Environment</strong></h1><ul><li><strong>CI Runner Hardware:</strong><span> Codemagic Apple Silicon (mac_mini_m2)</span></li><li><strong>Software Toolchains:</strong><span> macOS Sonoma / Sequoia, Flutter 3.50.0, Xcode 16.0+, CocoaPods</span></li><li><strong>Deployment Target:</strong><span> IPHONEOS_DEPLOYMENT_TARGET = '15.0'</span></li></ul><h1 id="h.kgcvyng6ardk"><strong>Codemagic Two-Stage Pipeline</strong></h1><div class="table-wrap"><table><thead><tr><td><p><strong>CI/CD Pipeline Phase</strong></p></td><td><p><strong>Target Execution Profile</strong></p></td><td><p><strong>Workflow Actions &amp; Metrics</strong></p></td><td><p><strong>Current Delivery Status</strong></p></td></tr></thead><tbody></tbody><tr><td><p><strong>Stage 1: Unsigned Cloud Verification</strong></p></td><td><p><span>Workflow: stuffatory-ios-unsigned</span></p></td><td><p><span>Executes flutter pub get, pod install, and flutter build ios --release --no-codesign. Resolves all native dependencies, compiles plugins, runs asset validation, and checks Apple privacy declarations (PrivacyInfo.xcprivacy). Output: Runner.app.zip.</span></p></td><td><p><strong>Verified &amp; Passing:</strong><span> Green build on sample verified commit a1b2c3d. Artifact size: 19.4 MB uncompressed (App.framework 7.4 MB, Flutter.framework 9.4 MB, executable binary 1.1 MB).</span></p></td></tr><tr><td><p><strong>Stage 2: Signed TestFlight Deployment</strong></p></td><td><p><span>Workflow: stuffatory-ios-testflight</span></p></td><td><p><span>Ingests App Store Connect API Key (.p8 credential secret), downloads provisioning profiles, codesigns using the com.example.stuffatory bundle ID (replace with your registered Bundle ID), generates signed .ipa, and deploys to Apple TestFlight.</span></p></td><td><p><strong>Ready for Activation:</strong><span> Configuration complete; awaiting active Apple Developer Program membership ($99/yr).</span></p></td></tr></table></div><h2 class="doc-section-title" id="section-9-security-privacy-configuration-hygiene">Section 9: Security, Privacy &amp; Configuration Hygiene</h2><ul><li><strong>API Key Isolation:</strong><span> Gemini Developer API keys are stored in a local, uncommitted file (gemini_key.txt) and read at runtime. This file is excluded via .gitignore and omitted by the source export script ~/all_source.sh.</span></li><li><strong>Runtime Data Separation:</strong><span> Production databases (*.db, *.db-wal, *.db-shm), attachment folders (attachments/), and transaction logs (history/) are excluded from Git to prevent tracking local runtime data.</span></li><li><strong>Termux Git Safety Configuration:</strong><span> Running Git on Android shared storage requires registering the workspace directory to bypass ownership checks caused by emulated storage permission models:</span></li></ul><p><span></span><span class="mono-inline">git config --global --add safe.directory /sdcard/projects/stuffatory</span></p><p><span></span></p><ul><li><strong>Defensive Automated Script Patching:</strong><span> The repository patch tool scripts/patch_stuffatory_tx_history.py creates snapshot copies of all target source files in /tmp/stuffatory_backup_* and performs strict string anchor matching before applying changes.</span></li><li><strong>iOS Privacy Compliance:</strong><span> Declares descriptive permission strings in Info.plist for NSCameraUsageDescription, NSMicrophoneUsageDescription, NSLocationWhenInUseUsageDescription, and NSPhotoLibraryUsageDescription. Conforms to Apple's third-party SDK privacy manifest requirements via PrivacyInfo.xcprivacy.</span></li></ul><h2 class="doc-section-title" id="section-10-known-issues-code-drift-maintenance-backlog-dec-1">Section 10: Known Issues, Code Drift &amp; Maintenance Backlog (Dec 17–21, 2026 Audit)</h2><div class="table-wrap"><table><thead><tr><td><p><strong>#</strong></p></td><td><p><strong>Target Source File / Area</strong></p></td><td><p><strong>Identified Issue</strong></p></td><td><p><strong>Operational Impact</strong></p></td><td><p><strong>Recommended Resolution</strong></p></td></tr></thead><tbody></tbody><tr><td><p><span>1</span></p></td><td><p><span>lib/screens/capture_screen.dart</span></p></td><td><p><span>_populateForEditing() omits assignment: _gpsController.text = item.gpsCoordinates;</span></p></td><td><p><span>Editing an existing item clears its GPS coordinates on save unless the user manually recaptures them.</span></p></td><td><p><span>Add _gpsController.text = item.gpsCoordinates; inside _populateForEditing().</span></p></td></tr><tr><td><p><span>2</span></p></td><td><p><span>lib/screens/capture_screen.dart</span></p></td><td><p><span>_saveItem() lacks the contact validation check that is enforced in _triggerButlerDetails().</span></p></td><td><p><span>Users can save an item with status 'ON_LOAN' without selecting a borrower or lender contact record.</span></p></td><td><p><span>Add a validation check in _saveItem() ensuring _selectedContact != null whenever status == 'ON_LOAN'.</span></p></td></tr><tr><td><p><span>3</span></p></td><td><p><span>lib/screens/butler_utilities_screen.dart</span></p></td><td><p><span>_applyParsedItemUpdate() passes locationAllocations: const [] without setting clearLocationId: true.</span></p></td><td><p><span>When an item is moved via the AI Butler, the legacy integer location_id is retained rather than cleared.</span></p></td><td><p><span>Set clearLocationId: true when locationAllocations is empty.</span></p></td></tr><tr><td><p><span>4</span></p></td><td><p><span>lib/screens/butler_utilities_screen.dart</span></p></td><td><p><span>_stripUpdateBlock() only strips ITEM_UPDATE blocks, missing ITEM_CREATE_START / ITEM_CREATE_END.</span></p></td><td><p><span>Unparsed item creation JSON blocks leak into the user chat interface, and newly created items lack undo history chips.</span></p></td><td><p><span>Update the stripping regex to match ITEM_CREATE blocks, and attach undo chips to newly created records.</span></p></td></tr><tr><td><p><span>5</span></p></td><td><p><span>lib/screens/butler_utilities_screen.dart</span></p></td><td><p><span>_applyParsedItemUpdate() does not check if loanDirection == 'IN' before applying changes.</span></p></td><td><p><span>AI updates could mark borrowed third-party tools as 'SOLD'.</span></p></td><td><p><span>Reject updates setting status = 'SOLD' whenever item.loanDirection == 'IN'.</span></p></td></tr><tr><td><p><span>6</span></p></td><td><p><span>lib/widgets/item_detail_sheet.dart</span></p></td><td><p><span>Opening an item sheet with status 'ON_LOAN' executes a database write while rendering.</span></p></td><td><p><span>Causes unnecessary disk I/O and transaction log entries on read-only views, and risks displaying stale data.</span></p></td><td><p><span>Remove the write-on-view side effect. Ensure the parent view triggers a fresh data reload instead.</span></p></td></tr><tr><td><p><span>7</span></p></td><td><p><span>lib/services/gemini_butler_service.dart</span></p></td><td><p><span>Code comments state gemini-3.8-flash, but HTTP requests target gemini-3.5-flash-lite.</span></p></td><td><p><span>Misleading documentation. Service methods also return untyped Future</span><span class="mono-inline">&lt;dynamic&gt;</span><span>.</span></p></td><td><p><span>Update comments to reflect gemini-3.5-flash-lite, and add explicit Dart return type signatures.</span></p></td></tr><tr><td><p><span>8</span></p></td><td><p><span>lib/screens/butler_utilities_screen.dart</span></p></td><td><p><span>Calls getAllLocations() twice when assembling prompt context snapshots.</span></p></td><td><p><span>Minor performance inefficiency from redundant database reads during prompt creation.</span></p></td><td><p><span>Cache the result of getAllLocations() in a local variable.</span></p></td></tr><tr><td><p><span>9</span></p></td><td><p><span>lib/services/database_helper.dart</span></p></td><td><p><span>Invokes _ensureAllColumns() defensively on every item insert and update.</span></p></td><td><p><span>Adds redundant schema inspection overhead to routine write operations.</span></p></td><td><p><span>Move schema inspection calls exclusively to database initialization and upgrade hooks.</span></p></td></tr><tr><td><p><span>10</span></p></td><td><p><span>Static Analysis / Lints</span></p></td><td><p><span>Analysis reports 10 informational lint warnings (8 deprecated theme properties, 2 style suggestions).</span></p></td><td><p><span>Minor code drift following updates to Flutter's theme APIs in version 3.47+.</span></p></td><td><p><span>Migrate deprecated theme properties to current API equivalents and resolve style suggestions.</span></p></td></tr><tr><td><p><span>11</span></p></td><td><p><span>iOS Hardware Runtime</span></p></td><td><p><span>Comma-separated multi-recipient sms: URI scheme has not been validated on physical iOS devices.</span></p></td><td><p><span>Native iOS Messages may drop secondary recipients or fail to open the compose sheet correctly.</span></p></td><td><p><span>Test multi-recipient sms: formatting on a physical iPhone, and verify sandbox path resolutions.</span></p></td></tr></table></div><h2 class="doc-section-title" id="section-11-next-release-engineering-checklist-1002">Section 11: Next-Release Engineering Checklist (1.0.0+2+)</h2><ol start="1"><li><strong>High-Priority Data Correctness &amp; Safety Fixes:</strong></li></ol><ul><li><span>Patch lib/screens/capture_screen.dart so _populateForEditing() retains existing gpsCoordinates.</span></li><li><span>Enforce contact validation in lib/screens/capture_screen.dart when status == 'ON_LOAN'.</span></li><li><span>In lib/screens/butler_utilities_screen.dart, pass clearLocationId: true on empty allocations, strip ITEM_CREATE blocks cleanly, and block 'SOLD' status updates on borrowed items (loanDirection == 'IN').</span></li><li><span>Eliminate the write-on-view side effect when opening loan sheets in lib/widgets/item_detail_sheet.dart.</span></li></ul><ol start="2"><li><strong>Performance Refactoring &amp; Read Path Optimizations:</strong></li></ol><ul><li><span>In lib/screens/butler_utilities_screen.dart, cache getAllLocations() when building prompt snapshots.</span></li><li><span>In lib/services/database_helper.dart, remove _ensureAllColumns() from routine write paths and restrict it to database opening and migration phases.</span></li></ul><ol start="3"><li><strong>Model Documentation &amp; Lint Cleanup:</strong></li></ol><ul><li><span>Align lib/services/gemini_butler_service.dart documentation with the active gemini-3.5-flash-lite endpoint and add explicit method return types.</span></li><li><span>Address the 10 lint warnings by updating deprecated Flutter 3.47+ theme properties.</span></li></ul><ol start="4"><li><strong>iOS Hardware Validation &amp; App Store Onboarding:</strong></li></ol><ul><li><span>Enroll in the Apple Developer Program ($99/year) and configure your App Store Connect .p8 API key in Codemagic.</span></li><li><span>Validate comma-separated multi-recipient sms: URI handling on a physical iPhone.</span></li><li><span>Increment build number to 1.0.0+2 in pubspec.yaml and trigger the stuffatory-ios-testflight workflow.</span></li></ul><ol start="5"><li><strong>Documentation Maintenance:</strong></li></ol><ul><li><span>Re-generate this engineering specification and the companion </span><span><a href="https://www.google.com/url?q=https://docs.google.com/document/d/1Ess6sUcENl2fKcevWXGed563Tho95zz8q1P-ZVmonTk/edit&amp;sa=D&amp;source=editors&amp;ust=1798090882280036&amp;usg=AOvVaw1nUGvFzMBN8Hwtjo9rYH0F">Stuffatory — User Manual (Public Edition)</a></span><span> whenever schema migrations (Schema v10+) or major architecture updates land on main.</span></li></ul><h2 class="doc-section-title" id="appendix-engineering-chronicle-build-environment-milestones">Appendix: Engineering Chronicle &amp; Build Environment Milestones</h2><p><span>The development of Stuffatory began on November 16, 2026, as an effort to build a standalone, offline-first inventory management system hosted on an unrooted Android smartphone. Drawing from architectural patterns established in earlier local-first mobile utility projects, the goal was to eliminate reliance on external cloud backends and recurring subscriptions.</span></p><p><span>The entire development environment was hosted directly on the mobile handset by running an Ubuntu PRoot container on top of Termux. This setup required working around several platform constraints:</span></p><ul><li><span>Overriding Maven's ARM64 AAPT2 binary via --dart-define=AAPT2_FROM_MAVEN_OVERRIDE to allow Android packaging to run inside PRoot.</span></li><li><span>Separating source editing from build execution: source code was maintained on Android shared storage (/sdcard/projects/stuffatory/) for editor access, while compilations were run from container-native storage (~/projects/stuffatory/) via rsync to avoid file locking issues on emulated storage.</span></li><li><span>Using wireless ADB over local loopback (127.0.0.1) to pair, connect, and install debug builds without an external PC.</span></li><li><span>Leveraging mobile development tools and accommodating voice-to-text quirks during mobile coding sessions (such as dictation engines transcribing "AAPT2" as "app 2").</span></li></ul><p><span>During early development, source files occasionally suffered from clipboard truncation during manual transfers, notably stuffatory_models.dart, which had to be recovered from temporary /tmp backups. This led to adopting a backup-first approach for automated maintenance, culminating in the Python patcher scripts/patch_stuffatory_tx_history.py.</span></p><p><span>On the CI/CD front, the cloud build pipeline (illustrative verified commit a1b2c3d) enabled successful builds on Codemagic's Apple Silicon runners (mac_mini_m2), producing clean, unsigned iOS release archives (Runner.app.zip, 19.4 MB uncompressed) without requiring physical macOS hardware.</span></p><p><span>As of December 21, 2026, Stuffatory operates on SQLite Schema v9 across 14 Dart source files, backed by an independent RFC-4180 CSV transaction history log, with clean compilation on both Android and iOS targets.</span></p></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div><strong>Stuffatory</strong> &mdash; Local-First Inventory &amp; Asset Tracking Documentation (Public Edition)</div>
+      <div>
+        <a href="user-manual-stuffatory.html">User Manual</a> &middot;
+        <a href="tech-manual-stuffatory.html">Technical Manual</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
