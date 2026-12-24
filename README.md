@@ -1,259 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stuffatory — Local-First Inventory App for Android & iOS</title>
-  <meta name="description" content="Track every asset, box, and listing — no warehouse bill required. Stuffatory is the offline, local-first inventory app with an optional BYOK Google Gemini AI Butler." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2933'/%3E%3Cpath d='M16 24L32 15L48 24V42L32 51L16 42V24Z' fill='%23F6F3EE' stroke='%23C89B6E' stroke-width='2.5'/%3E%3Cpath d='M16 24L32 33L48 24' fill='none' stroke='%231D7874' stroke-width='3'/%3E%3Cpath d='M32 33V51' stroke='%231F2933' stroke-width='2.5'/%3E%3Crect x='25' y='18' width='14' height='6' rx='1.5' fill='%23D97706'/%3E%3C/svg%3E" />
+# Stuffatory — Product Website
 
-  <!-- Google Fonts: Space Grotesk, Inter, IBM Plex Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+Official product website for **Stuffatory**, an offline, local-first mobile inventory app with an optional BYO-key Gemini AI Butler.
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            paper: '#F6F3EE',
-            'paper-elevated': '#FDFBF7',
-            slatews: '#1F2933',
-            'slate-muted': '#4A5560',
-            kraft: '#C89B6E',
-            tealws: '#1D7874',
-            'teal-dark': '#155C59',
-            amberws: '#D97706',
-            indigoloan: '#4F46E5',
-            purplein: '#7C3AED',
-            greensold: '#15803D',
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['"Inter"', 'sans-serif'],
-            mono: ['"IBM Plex Mono"', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
+**Live site:** [https://codemagi400.github.io/](https://codemagi400.github.io/)
 
-  <style>
-    :root {
-      --paper: #F6F3EE;
-      --paper-elevated: #FDFBF7;
-      --slate: #1F2933;
-      --slate-muted: #4A5560;
-      --kraft: #C89B6E;
-      --kraft-soft: rgba(200, 155, 110, 0.14);
-      --teal: #1D7874;
-      --teal-dark: #155C59;
-      --teal-soft: rgba(29, 120, 116, 0.12);
-      --amber: #D97706;
-      --amber-soft: rgba(217, 119, 6, 0.14);
-      --indigo-loan: #4F46E5;
-      --purple-in: #7C3AED;
-      --green-sold: #15803D;
-    }
+> Update the URL above if this repository uses a project path (for example, `https://codemagi400.github.io/<repo-name>/`).
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--paper);
-      color: var(--slate);
-    }
+---
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--paper);
-      color: var(--slate);
-      background-image: radial-gradient(rgba(31, 41, 51, 0.055) 1px, transparent 1px);
-      background-size: 22px 22px;
-      overflow-x: hidden;
-    }
+## Overview
 
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Space Grotesk', sans-serif;
-    }
+Stuffatory helps solo sellers, small shops, and property operators catalog items, track storage locations and loans, manage business contacts, and draft marketplace listings from their phone—without cloud subscriptions, forced accounts, or vendor lock-in.
 
-    .font-mono {
-      font-family: 'IBM Plex Mono', monospace;
-    }
+This repository hosts the static, single-file product website (`index.html`). All app source code and local databases live outside this repository.
 
-    /* Tactile shipping-label cards */
-    .label-card {
-      background-color: var(--paper-elevated);
-      border: 1px solid rgba(200, 155, 110, 0.65);
-      box-shadow: 0 2px 0 rgba(31, 41, 51, 0.06);
-      position: relative;
-    }
+## Site Contents
 
-    .label-card-slate {
-      background-color: var(--paper-elevated);
-      border: 1px solid rgba(31, 41, 51, 0.18);
-      box-shadow: 0 4px 18px rgba(31, 41, 51, 0.06);
-    }
+Built as a self-contained HTML/CSS/JS site with hash-routed navigation and zero external build steps:
 
-    .corner-tag::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 0 14px 14px 0;
-      border-color: transparent var(--kraft) transparent transparent;
-      border-top-right-radius: 0.5rem;
-      opacity: 0.7;
-    }
+- **Home** — Positioning overview and interactive 3-tab mobile app preview
+- **Features** — Capture, Lookup, and Butler & Utilities workflows, dynamic product schema inspector (`GENERAL`, `CLOTHING`, `VEHICLE`, custom types), multi-location stock-split demo, and Butler verbosity slider (Levels 1–5)
+- **Services** — Done-for-you schema design, inventory migration, and onboarding options
+- **Early Access** — Platform selection and pre-filled early access request builder
+- **Privacy Policy** — Local-first data handling overview aligned with app store review requirements
 
-    /* Navigation active underline */
-    .nav-link {
-      position: relative;
-      padding: 0.4rem 0;
-      transition: color 0.15s ease;
-    }
-    .nav-link.active {
-      color: var(--teal);
-      font-weight: 600;
-    }
-    .nav-link.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -2px;
-      height: 2px;
-      background-color: var(--teal);
-      border-radius: 999px;
-    }
+## Stuffatory App Highlights
 
-    /* Custom range slider for Butler Verbosity */
-    input[type="range"].butler-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(31, 41, 51, 0.16);
-      outline: none;
-    }
-    input[type="range"].butler-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: var(--teal);
-      border: 2px solid var(--paper-elevated);
-      box-shadow: 0 1px 4px rgba(31, 41, 51, 0.35);
-      cursor: pointer;
-    }
-    input[type="range"].butler-slider::-moz-range-thumb {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      background: var(--teal);
-      border: 2px solid var(--paper-elevated);
-      box-shadow: 0 1px 4px rgba(31, 41, 51, 0.35);
-      cursor: pointer;
-    }
+- **Persistent 3-Tab Workspace:** Keeps active drafts, search filters, and chat context intact across **Capture**, **Lookup**, and **Butler & Utilities**.
+- **Dual-Track Cataloging:** Fast **Keep** tracking with zero API calls, or **For Sale** workflows with **Run Butler Details** (research, suggested price, and one-tap clipboard ad copy).
+- **Bidirectional Loan Tracking:** Tracks both outbound loans (`Loaned Out`) and borrowed items (`On Loan to Me`) with contact links and return reminder SMS drafts.
+- **Hierarchical Locations & Stock Splits:** Nested storage trees (Facility → Room → Aisle → Shelf), multi-location unit counts, and optional 6-decimal GPS coordinates.
+- **Business Contacts & Attachments:** Dedicated directory separated from personal phone contacts with 1-tap calling, starred recipients, and local GovID/TaxID attachment storage.
+- **AI Butler + Offline Resilience:** Connects directly to Google Gemini using the user's own API key (adjustable verbosity Levels 1–5, voice dictation/speech output) with offline rule-based fallback.
+- **Local Data Ownership:** Stores records on device in SQLite alongside timestamped backups and an append-only RFC-4180 CSV transaction history log.
 
-    /* Page transitions */
-    .page-view {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-    .page-view.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+## Platform Status
 
-    /* Phone mockup subtle scrollbar */
-    .phone-scroll::-webkit-scrollbar {
-      width: 4px;
-    }
-    .phone-scroll::-webkit-scrollbar-thumb {
-      background: rgba(31, 41, 51, 0.2);
-      border-radius: 999px;
-    }
+- **Android:** Standalone APK distribution
+- **iOS:** Engineered and cloud-verified for iOS 15.0+ (TestFlight distribution planned)
 
-    /* Toast */
-    #toast {
-      transition: transform 0.22s ease, opacity 0.22s ease;
-    }
+## Brand Design System
 
-    /* Focus rings */
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 2px;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
+| Token | Hex | Role |
+| :--- | :--- | :--- |
+| **Label Paper** | `#F6F3EE` | Light canvas and card backgrounds |
+| **Workshop Slate** | `#1F2933` | Headings, primary text, and dark surfaces |
+| **Packing Kraft** | `#C89B6E` | Secondary accents and catalog highlights |
+| **Signal Teal** | `#1D7874` | Primary buttons, links, and active states |
+| **Tape Amber** | `#D97706` | Warnings, loan alerts, and highlights |
 
-  <!-- TOP ANNOUNCEMENT STRIP -->
-  <div class="bg-[#1F2933] text-[#F6F3EE] border-b border-[#C89B6E]/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center gap-2 text-center">
-      <span class="inline-block w-2 h-2 rounded-full bg-[#1D7874] shrink-0"></span>
-      <p class="font-mono text-[11px] sm:text-xs tracking-wide text-[#F6F3EE]/95">
-        v1.0.0+1 · Android Standalone APK Ready · iOS 15.0+ TestFlight Coming Soon
-      </p>
-    </div>
-  </div>
+**Typography:** Space Grotesk (Display) · Inter (Body / UI) · IBM Plex Mono (Monospace)
 
-  <!-- STICKY NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#F6F3EE]/95 backdrop-blur border-b border-[#C89B6E]/55">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
-      <a href="#home" data-route="home" class="flex items-center gap-2.5 group shrink-0" aria-label="Stuffatory Home">
-        <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="48" height="48" rx="10" fill="#1F2933" />
-          <path d="M11 18L24 10.5L37 18V33L24 40.5L11 33V18Z" fill="#F6F3EE" stroke="#C89B6E" stroke-width="2" stroke-linejoin="round" />
-          <path d="M11 18L24 25.5L37 18" stroke="#1D7874" stroke-width="2.5" stroke-linejoin="round" />
-          <path d="M24 25.5V40.5" stroke="#1F2933" stroke-width="2" />
-          <rect x="18.5" y="13.2" width="11" height="4.8" rx="1.2" fill="#D97706" />
-        </svg>
-        <div class="leading-none">
-          <span class="font-display font-bold text-lg tracking-tight text-[#1F2933] block">STUFFATORY</span>
-          <span class="font-mono text-[10px] tracking-widest uppercase text-[#4A5560]">local-first</span>
-        </div>
-      </a>
+## Repository Structure
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm text-[#4A5560]" aria-label="Primary Navigation">
-        <a href="#home" data-route="home" class="nav-link active hover:text-[#1F2933]">Home</a>
-        <a href="#features" data-route="features" class="nav-link hover:text-[#1F2933]">Features</a>
-        <a href="#services" data-route="services" class="nav-link hover:text-[#1F2933]">Services</a>
-        <a href="#early-access" data-route="early-access" class="nav-link hover:text-[#1F2933]">Early Access</a>
-        <a href="#privacy" data-route="privacy" class="nav-link hover:text-[#1F2933]">Privacy Policy</a>
-      </nav>
+```text
+.
+├── index.html       # Self-contained Stuffatory product website
+├── privacy.html     # Optional standalone Privacy Policy page for store listings
+└── README.md        # Repository overview and deployment notes
+```
 
-      <!-- Desktop CTA + Mobile Menu Button -->
-      <div class="flex items-center gap-3">
-        <a href="#early-access" data-route="early-access" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1D7874] hover:bg-[#155C59] text-[#FDFBF7] text-sm font-medium transition-colors shadow-sm">
-          Join Early Access
-        </a>
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg border border-[#C89B6E]/70 bg-[#FDFBF7] text-[#1F2933]" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
+## Deployment & Local Preview
 
-    <!-- Mobile Hamburger Drawer -->
-    <div id="mobile-drawer" class="hidden md:hidden border-t border-[#C89B6E]/50 bg-[#FDFBF7] px-4 py-4 space-y-2">
-      <a href="#home" data-route="home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Home</a>
-      <a href="#features" data-route="features" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Features</a>
+### GitHub Pages
+1. Go to **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
+4. Verify the build finishes in the **Actions** tab (`pages build and deployment`).
+
+### Local Preview
+Open `index.html` directly in any modern browser, or run a lightweight local server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Contact
+
+- **Developer / Product Owner:** Jeffrey A. Wilke (`@codemagi400`)
+- **Email:** [codemagi400@gmail.com](mailto:codemagi400@gmail.com)
+
+---
+
+© 2026 Jeffrey A. Wilke / Stuffatory. All rights reserved.
+ock px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Features</a>
       <a href="#services" data-route="services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Services</a>
       <a href="#early-access" data-route="early-access" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Early Access</a>
       <a href="#privacy" data-route="privacy" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#1F2933] hover:bg-[#F6F3EE]">Privacy Policy</a>
